@@ -29,6 +29,12 @@ let mode = 0, subject = 0, chapter = '';
 let busy = false, queue = Promise.resolve(), blocked = false;
 
 function notice(message = '') { $('#notice').textContent = message; }
+const allowedBirthdays = new Set(["c6cc77a95c880270254fea481c698843179d9619a883063453a0bddcd1cbef03","7996886217e90c857bb33ef34d561eb43c267bca49a0ae645c2193b4b75f383c"]);
+async function isAllowedBirthday(code) {
+  const fingerprint = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ship-safety-exam/allowed/' + code));
+  const hex = Array.from(new Uint8Array(fingerprint), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return allowedBirthdays.has(hex);
+}
 function validDate(code) {
   if (!/^\d{6}$/.test(code)) return false;
   const year = 2000 + Number(code.slice(0, 2));
@@ -119,7 +125,7 @@ function finish() {
 }
 function showLogin() {
   app.innerHTML = '<section class="card"><h2>이어서 풀기</h2><p class="quiet">' +
-    (SYNC ? '다른 기기에서도 같은 생년월일을 입력하면 진도를 불러옵니다.' : '진도는 현재 기기와 브라우저에 저장됩니다.') +
+    (SYNC ? '다른 기기에서도 같은 생년월일을 입력하면 진도를 불러옵니다.' : '승인된 생년월일만 입장할 수 있습니다. 진도는 현재 기기와 브라우저에 저장됩니다.') +
     '</p><form id="login" class="row"><label for="dob">생년월일</label><input required name="dob" id="dob" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" placeholder="YYMMDD"><button class="primary">시작</button></form></section>';
   $('#login').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -128,6 +134,8 @@ function showLogin() {
     if (busy) return;
     busy = true;
     try {
+      if (!(await isAllowedBirthday(code))) return notice('아직 승인되지 않은 생년월일입니다. 관리자에게 승인을 요청해 주세요.');
+      notice();
       const loaded = await progress('load', code);
       profile = code;
       revision = loaded.revision;
