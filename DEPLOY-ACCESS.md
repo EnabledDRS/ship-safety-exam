@@ -1,15 +1,21 @@
-# 구글 로그인과 접근 승인 배포
+# 생년월일 신청 · 관리자 승인 · 기기 간 진도
 
-기존 GitHub Pages 배포를 유지한 채 별도 브랜치에서 검증하세요. 이 브랜치를 설정 없이 main에 병합하면 로그인 연결 준비 화면만 표시됩니다.
+이 브랜치는 게시 전 설정이 필요합니다. 기존 GitHub Pages 주소는 유지합니다. 문제와 진도는 Cloudflare Worker 및 비공개 D1에서 승인된 개인 키로만 읽을 수 있습니다. 신청 시 사이트에서 지정한 12자리 신청 번호로 확인하세요. 동일 생년월일이라도 승인·진도는 별개입니다. 새 기기는 원래 승인된 화면의 개인 연결 키를 입력해야 합니다. 키는 다른 사람에게 공유하지 마세요.
 
-1. 소유자 계정의 [Firebase Console](https://console.firebase.google.com/)에서 Spark 프로젝트와 Web 앱을 만들고 Authentication의 Google 제공자를 활성화합니다. Authorized domains에 enableddrs.github.io를 등록합니다. Web 앱 설정을 firebase-config.mjs에 넣습니다. 서비스 계정 키는 파일이나 Git에 넣지 않습니다.
-2. Firestore 기본 데이터베이스를 잠금 상태로 생성합니다. Rules 탭에서 firestore.rules 전체를 게시합니다. 이 규칙은 Google 인증을 요구하며, 승인 전에는 문제와 진도를 읽을 수 없고 자신의 신청만 생성할 수 있습니다.
-3. 배포 전 기존 Git 저장소에서 `git show origin/main:index.html | node scripts/export-bank.mjs > /tmp/ship-safety-bank.json`로 125문항을 추출합니다 (병합 전 실행). Firestore 콘솔에서 exam 컬렉션, bank 문서를 만들고 json 문자열 필드를 추가해 추출한 JSON 한 줄을 입력합니다. JSON이나 생년월일은 Git에 추가하지 않습니다.
-4. 승인 화면 담당자가 먼저 Google 로그인합니다. Firebase Authentication의 Users 탭에서 담당자의 정확한 UID를 확인하고 Firestore 콘솔에 admins/{UID} 문서(예: role 문자열 값 owner)를 만듭니다. 사이트에서 새로고침하면 접근 승인 관리 메뉴가 표시됩니다. 관리자 문서의 쓰기 권한은 사이트 이용자에게 없습니다.
-5. 별도 미리보기에서 승인 계정과 별도의 비승인 계정으로 검사: 로그인, 신청, 대기, 승인 후 문제 열림, 새 기기의 진도 복원, 다른 계정 데이터 분리, 권한 회수, 기존 로컬 진도 가져오기. 그런 다음 메인 배포를 교체합니다.
+1. Cloudflare 계정에서 Workers Free의 D1 데이터베이스를 생성하고 Wrangler 설정의 `database_id`에 넣습니다. 요금제는 무료 그대로 유지합니다.
+2. `npx wrangler d1 execute DB --config approval/wrangler.toml --remote --file approval/schema.sql`로 테이블을 만듭니다.
+3. 아래 명령으로 기존 125문항을 추출해 비공개 D1에 올립니다. /tmp 출력은 커밋하지 마세요.
+   ```sh
+   git show origin/main:index.html | node scripts/export-bank.mjs | node approval/seed-sql.mjs > /tmp/ship-safety-seed.sql
+   npx wrangler d1 execute DB --config approval/wrangler.toml --remote --file /tmp/ship-safety-seed.sql
+   rm /tmp/ship-safety-seed.sql
+   ```
+4. 승인 서버를 배포하고, 32바이트 무작위 16진 관리자 키를 로컬에서 생성한 뒤 그 값을 Worker의 `ADMIN_KEY` secret으로 저장합니다. 채팅과 Git에 키를 남기지 마세요. 사용자 로그인에는 구글·비밀번호·메일이 필요하지 않습니다. 운영자는 사이트 관리자 화면에 이 키를 입력합니다.
+   ```sh
+   npx wrangler deploy --config approval/wrangler.toml
+   npx wrangler secret put ADMIN_KEY --config approval/wrangler.toml
+   ```
+5. `approval-config.mjs`에 Worker의 HTTPS origin만 넣습니다. 실제 승인 및 거부, 동일 생년월일인 두 신청자의 분리, 별도 기기 연결, 회수 후 차단을 확인한 뒤 운영 사이트를 전환합니다.
+6. 기존 진도는 원래 기기의 같은 브라우저에 남습니다. 승인 후 **이 브라우저의 이전 진도 가져오기**로 옮기면 서버에는 진도만 전송되고 생년월일과 원본 저장소는 건드리지 않습니다. 이미 새 진도가 있으면 이전 기록으로 덮어쓰지 않습니다.
 
-## 진도 이전 / 공개 이력
-
-기존 GitHub Pages 코드에서는 SYNC가 false이므로 기존 진도는 각 기기·브라우저의 로컬 저장소에 있습니다. 같은 사이트 주소와 같은 브라우저에서 새 계정으로 로그인해 승인받은 뒤 **이 브라우저의 이전 진도 가져오기**를 사용합니다. 생년월일은 그 브라우저의 이전 진도를 찾는 데만 사용되고 서버로 보내지 않습니다. 원본은 지우지 않고, 이미 계정에 저장된 진도도 덮어쓰지 않습니다. 여러 기기에 진도가 있다면 원하는 기록이 있는 기기에서 먼저 가져오세요. 이전에 다른 호스트에서 따로 사용한 기록은 이 기능이 옮기지 않습니다.
-
-새 배포에는 문제나 생년월일 해시가 없지만, 기존 공개 커밋에 이미 있던 자료는 Git 기록을 별도로 처리하지 않으면 남습니다. 새 배포부터 접근을 제한하는 것과 과거 공개 기록의 회수는 별개입니다.
+공개 저장소의 과거 커밋에 포함된 문제와 생년월일 해시는 과거 공개 기록에서 별도로 제거하지 않는 한 남습니다. 이 브랜치는 이전 커밋 기록을 변경하지 않습니다.
