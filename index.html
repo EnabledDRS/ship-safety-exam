@@ -10,8 +10,8 @@
 <header><div><p>3급 필기 연습</p><h1>선박안전관리사 모의고사</h1></div></header>
 <main><div id="app"></div><p id="notice" class="quiet status" role="status"></p><footer class="quiet foot"><a href="https://lems.seaman.or.kr/ShipSafetyManager/SSMExamStep/selectSSMExamStepView.do" target="_blank" rel="noopener">한국해양수산연수원 시험 안내</a></footer></main>
 <script type="module">
-const SYNC = false;
-const BANK = [{"name":"선박관계법규","questions":[{"id":"0-1","subject":0,"page":14,"chapter":"국내법 1장 · 선박의 입항 및 출항 등에 관한 법률","text":"무역항 수상구역에서 선박 교통을 안전하게 유지하는 데 직접 관계되는 법은?","options":["선박의 입항 및 출항 등에 관한 법률","선원법","선박직원법","해운법"],"explain":"이 법은 무역항의 선박 입출항과 항만 내 선박 운항 질서를 다룬다."},{"id":"0-2","subject":0,"page":14,"chapter":"국내법 1장 · 선박의 입항 및 출항 등에 관한 법률","text":"무역항 안에서 항행에 지장을 주는 장애물을 발견했다. 이 상황에 가장 직접 연결되는 관리 주제는?","options":["항만 내 선박 교통 안전","선원 퇴직급여","해기사 면허 갱신","국제톤수증서 발급"],"explain":"항만 수역의 장애물은 입출항 질서와 통항 안전의 문제다."},{"id":"0-3","subject":0,"page":30,"chapter":"국내법 2장 · 선원법","text":"선원법에서 주로 다루는 사항은?","options":["선원의 근로조건과 복지","선박의 총톤수 산정식","항만시설 보안등급","항행선박 간 충돌 회피 항법"],"explain":"선원법은 선원근로계약, 근로시간, 임금과 복지 등에 관한 기본 법률이다."},{"id":"0-4","subject":0,"page":30,"chapter":"국내법 2장 · 선원법","text":"선원이 근로계약상 임금 지급 의무의 근거를 확인하려 한다. 우선 확인할 법은?","options":["선원법","해운법","선박직원법","해사안전기본법"],"explain":"선원의 임금은 선원 근로관계를 다루는 선원법 영역이다."},{"id":"0-5","subject":0,"page":49,"chapter":"국내법 3장 · 선박직원법","text":"선박에 승무하는 해기사의 자격과 승무기준을 규율하는 법은?","options":["선박직원법","선원법","선박안전법","해운법"],"explain":"선박직원법은 해기사 면허와 선박직원의 승무기준을 다룬다."},{"id":"0-6","subject":0,"page":49,"chapter":"국내법 3장 · 선박직원법","text":"선박직원 배치 적정성을 검토할 때 우선 대조할 항목은?","options":["선박 및 항해 조건에 따른 승무기준과 면허","출항 예정지의 하역요금","선급협회의 회원 수","선원식당의 공급업체"],"explain":"승무기준과 실제 배치된 해기사 면허가 서로 부합하는지 확인한다."},{"id":"0-7","subject":0,"page":58,"chapter":"국내법 4장 · 선박안전법","text":"선박안전법의 목적에 가장 가까운 것은?","options":["감항성 유지와 안전운항을 통한 생명·재산 보호","근로계약의 임금 책정","여객 운임의 일률적 통일","항만시설 보안등급의 통일"],"explain":"선박의 감항성 유지와 안전운항에 필요한 사항에 관한 법률이다."},{"id":"0-8","subject":0,"page":58,"chapter":"국내법 4장 · 선박안전법","text":"검사증서의 단순한 주소 변경과 비교해, 검사 대상으로 검토할 사유는?","options":["선박의 용도 변경","선박소유자 주소만 변경","선원 연락처만 변경","항차번호만 변경"],"explain":"선박 용도 변경은 임시검사 사유에 해당한다. 시설의 변경을 수반하지 않는 단순 주소 변경과 구분한다."},{"id":"0-9","subject":0,"page":75,"chapter":"국내법 5장 · 해양사고의 조사 및 심판","text":"해양사고의 조사 및 심판 제도가 우선 밝히려는 것은?","options":["사고가 발생한 원인","여객운임의 적정 수준","해상보험료의 일률적 기준","항만 사용료의 인상률"],"explain":"사고 원인을 규명해 재발을 예방하는 데 목적이 있다."},{"id":"0-10","subject":0,"page":75,"chapter":"국내법 5장 · 해양사고의 조사 및 심판","text":"해양안전심판에서 심판청구와 사고조사를 담당하는 사람은?","options":["조사관","심판관","선박등록관청의 등록 담당자","선장의 지명을 받은 항해사"],"explain":"조사관은 조사와 심판청구를 담당하고 재결은 심판부가 한다."},{"id":"0-11","subject":0,"page":88,"chapter":"국내법 6장 · 해운법","text":"해운법의 규율 대상과 가장 가까운 것은?","options":["해상여객운송사업과 해상화물운송사업","산업안전보건교육의 교안 작성","해기사 면허증 교부 절차 전반","선내 구명정 정원 산정"],"explain":"해운법은 해상운송사업과 관련 해운사업을 규율한다."},{"id":"0-12","subject":0,"page":96,"chapter":"국내법 7장 · 해사안전기본법 및 해상교통안전법","text":"해상교통안전법의 내용과 가장 직접적으로 관련된 것은?","options":["선박의 항법과 해상교통 안전관리","선원의 최저임금 산정","수입화물 관세 책정","항만시설의 토지 소유권 등록"],"explain":"선박 통항 및 충돌 예방에 관한 항법은 해상교통안전의 핵심이다."},{"id":"0-13","subject":0,"page":114,"chapter":"국내법 8장 · 국제항해선박 및 항만시설 보안","text":"국제항해선박과 항만시설의 보안계획이 다루는 대표 위험은?","options":["허가받지 않은 사람의 선박 접근","선원의 임금 체불","부식으로 인한 배관 두께 감소","프로펠러의 정상 마모"],"explain":"보안계획은 비인가 접근 및 불법행위에 대응하는 절차를 다룬다."},{"id":"0-14","subject":0,"page":130,"chapter":"국제협약 1장 · SOLAS","text":"SOLAS가 직접 다루는 주제는?","options":["해상에서의 인명 안전","선원의 평균임금 계산","국제운임의 표준화","선박의 소유권 이전 등기"],"explain":"SOLAS는 구명설비와 방화 등 해상 인명 안전을 위한 국제기준을 둔다."},{"id":"0-15","subject":0,"page":130,"chapter":"국제협약 1장 · SOLAS","text":"다음 중 SOLAS 관련 안전설비로 분류하기 가장 적절한 것은?","options":["구명정","급여명세서","용선료 계산서","유류 매매계약서"],"explain":"구명정은 해상 인명 안전을 위한 대표 구명설비다."},{"id":"0-16","subject":0,"page":138,"chapter":"국제협약 2장 · MARPOL","text":"MARPOL에서 중점적으로 규율하는 것은?","options":["선박으로부터의 오염 방지","해기사의 직책별 면허 발급","국제여객 운임의 책정","선박의 담보권 등록"],"explain":"MARPOL은 선박에서 발생하는 기름, 폐기물, 대기오염 등을 다룬다."},{"id":"0-17","subject":0,"page":138,"chapter":"국제협약 2장 · MARPOL","text":"MARPOL 부속서 I의 대상은?","options":["기름으로 인한 오염","선박의 오수","선박의 폐기물","선박의 대기오염"],"explain":"부속서 I은 기름, IV는 오수, V는 폐기물, VI은 대기오염을 다룬다."},{"id":"0-18","subject":0,"page":146,"chapter":"국제협약 3장 · STCW","text":"STCW 협약의 핵심 분야는?","options":["선원의 훈련·자격증명·당직","선박의 국제 총톤수 계산","선박의 기름오염 방지","국제여객 운송요금"],"explain":"선원의 교육훈련, 자격과 당직에 대한 국제 최소기준을 제시한다."},{"id":"0-19","subject":0,"page":146,"chapter":"국제협약 3장 · STCW","text":"피로로 인해 당직 수행에 지장이 생기지 않도록 살펴볼 STCW 분야는?","options":["당직자의 적합성과 휴식","선박 폐기물 처리계획","국제톤수증서 표기","만재흘수선의 계절별 표시"],"explain":"당직 수행자의 충분한 휴식과 적합성은 항해 안전을 뒷받침한다."},{"id":"0-20","subject":0,"page":151,"chapter":"국제협약 4장 · 국제만재흘수선협약","text":"만재흘수선 제도가 제한하려는 것은?","options":["안전 건현을 해칠 만큼의 적재","활용 가능한 무선 주파수","선원 근로계약의 길이","항해사의 훈련과목 수"],"explain":"만재흘수선은 조건별 적재 한계를 표시해 필요한 건현을 확보한다."},{"id":"0-21","subject":0,"page":151,"chapter":"국제협약 4장 · 국제만재흘수선협약","text":"선박이 적재를 늘려 더 깊이 잠기면 일반적으로 건현은?","options":["감소한다","증가한다","항상 일정하다","수면의 염분으로만 결정된다"],"explain":"건현은 갑판 기준선과 수면 사이의 수직 거리다. 더 잠기면 이 거리가 줄어든다."},{"id":"0-22","subject":0,"page":156,"chapter":"국제협약 5장 · 국제톤수협약","text":"국제톤수협약의 총톤수는 주로 무엇에 근거하는가?","options":["선박 폐위공간의 용적","선박 자체의 질량","연간 운송화물의 무게","최대 기관출력"],"explain":"총톤수는 정해진 방식으로 폐위공간 용적을 환산한 값이다."},{"id":"0-23","subject":0,"page":156,"chapter":"국제협약 5장 · 국제톤수협약","text":"총톤수와 재화중량톤수에 관한 설명으로 옳은 것은?","options":["총톤수는 공간 규모, 재화중량톤수는 적재 가능한 중량을 나타낸다","두 수치는 언제나 같다","총톤수는 기관에서 발생하는 토크다","재화중량톤수는 폐위공간의 부피만 표시한다"],"explain":"톤수라는 명칭이 같아도 총톤수와 재화중량톤수는 측정 대상이 다르다."},{"id":"0-24","subject":0,"page":159,"chapter":"국제협약 6장 · 해사노동협약","text":"MLC의 중심 내용은?","options":["선원의 근로·생활 조건","선박의 선체강도 계산","해수에서의 건현 측정","해도 축척 통일"],"explain":"해사노동협약은 고용조건, 거주·급식, 건강과 복지 등을 다룬다."},{"id":"0-25","subject":0,"page":159,"chapter":"국제협약 6장 · 해사노동협약","text":"선내 거주환경과 급식 기준을 확인하려 할 때 관련 협약은?","options":["MLC","TONNAGE","LOAD LINES","MARPOL 부속서 VI"],"explain":"거주와 급식은 해사노동협약의 주요 기준이다."}]},{"name":"해사안전관리론","questions":[{"id":"1-1","subject":1,"page":166,"chapter":"1장 · 선박검사 및 등록","text":"선박검사의 기본 목적은?","options":["법정 안전기준 적합성 확인","선박 시장가격 추정","화물 운임 협상","선원의 직무 선호 파악"],"explain":"검사는 선체·기관·설비가 안전기준에 맞는지 확인하는 절차다."},{"id":"1-2","subject":1,"page":166,"chapter":"1장 · 선박검사 및 등록","text":"감항성이 의미하는 상태는?","options":["통상적인 항해 위험을 견딜 인적·물적 준비가 된 상태","최대 속력으로만 운항하는 상태","연료탱크를 항상 채운 상태","정박업무만 가능한 상태"],"explain":"감항성에는 선체, 설비와 항해에 필요한 인적 준비가 포함된다."},{"id":"1-3","subject":1,"page":166,"chapter":"1장 · 선박검사 및 등록","text":"선박검사와 선박등록의 관계를 바르게 설명한 것은?","options":["검사는 안전 적합성, 등록은 선박의 법적 등록 사항을 다룬다","등록만 마치면 모든 검사가 면제된다","검사와 등록은 보험료 지급에만 이용된다","검사는 선박의 명칭만 확인한다"],"explain":"검사와 등록은 기능과 목적이 구별된다."},{"id":"1-4","subject":1,"page":166,"chapter":"1장 · 선박검사 및 등록","text":"안전성과 관련해 선체 구조를 대폭 개조한 경우 합리적인 조치는?","options":["해당 검사 필요성을 확인하고 기준 적합성을 검증한다","선내 점검일지만 고친다","다음 선원교대까지 조치를 연기한다","도면을 지우고 이전 증서를 그대로 사용한다"],"explain":"설비·구조 변경은 감항성에 영향을 줄 수 있으므로 검사 요건을 확인해야 한다."},{"id":"1-5","subject":1,"page":173,"chapter":"2장 · 국제해사기구와 주요 안전제도","text":"IMO의 업무로 가장 적절한 것은?","options":["국제해운의 안전 및 오염방지 기준 마련","개별 선사의 급여 지급","국내 항만의 하역 인력 배치","국제해운 운임 직접 책정"],"explain":"IMO는 해사안전과 선박으로 인한 환경오염 방지를 위한 국제기준을 마련한다."},{"id":"1-6","subject":1,"page":173,"chapter":"2장 · 국제해사기구와 주요 안전제도","text":"ISM Code가 요구하는 회사와 선박의 핵심 요소는?","options":["안전관리시스템","공통 승선복","해상운임표","승선원의 동일 국적"],"explain":"안전관리시스템은 책임과 절차를 정하고 운용 및 검토하는 기반이다."},{"id":"1-7","subject":1,"page":173,"chapter":"2장 · 국제해사기구와 주요 안전제도","text":"ISM 체계에서 회사의 적합을 나타내는 문서는?","options":["DOC","SMC","선원수첩","국제톤수증서"],"explain":"DOC는 회사, SMC는 개별 선박의 안전관리 적합과 연결된다."},{"id":"1-8","subject":1,"page":173,"chapter":"2장 · 국제해사기구와 주요 안전제도","text":"ISPS Code의 적용 목적에 가까운 것은?","options":["선박과 항만시설의 보안 위협 대응","선박의 화물 적재량 산정","선내 산업재해의 보험금 지급","선박의 소음 허용기준 수립"],"explain":"ISPS Code는 보안 위험을 평가하고 필요한 조치를 마련하는 체계다."},{"id":"1-9","subject":1,"page":179,"chapter":"3장 · 항만국통제제도 및 해사안전감독","text":"항만국통제(PSC)의 대상에 가장 잘 맞는 것은?","options":["자국 항만에 입항한 외국 선박","공해상 모든 선박의 매매계약","외국 항만의 도선사 채용","항만 배후 도로를 주행하는 차량"],"explain":"항만국은 입항한 외국 선박의 국제협약 이행 상태를 확인한다."},{"id":"1-10","subject":1,"page":179,"chapter":"3장 · 항만국통제제도 및 해사안전감독","text":"PSC에서 중대한 안전 결함이 확인되면 가능한 조치는?","options":["결함이 시정될 때까지 출항 정지","선원 면허의 자동 영구 취소","선적국의 자동 변경","안전검사의 무조건 면제"],"explain":"중대한 결함으로 항해가 위험하면 출항이 정지될 수 있다."},{"id":"1-11","subject":1,"page":179,"chapter":"3장 · 항만국통제제도 및 해사안전감독","text":"선급 검사 이력이 있는 외국 선박의 PSC에 관한 설명은?","options":["입항국은 별도로 국제기준 준수 여부를 확인할 수 있다","선급에 가입했으면 PSC 대상에서 자동 제외된다","항만국은 선급 보험료만 확인한다","외국 선박은 모든 증서를 제출하지 않아도 된다"],"explain":"선급 검사와 항만국통제는 목적과 주체를 구분해 이해해야 한다."},{"id":"1-12","subject":1,"page":179,"chapter":"3장 · 항만국통제제도 및 해사안전감독","text":"PSC를 대비할 때 우선 확인할 자료는?","options":["필수 증서와 안전설비의 실제 작동 상태","선내 식사 선호도","지난 항차의 개인 사진","선원 가족의 연락 기록"],"explain":"증서의 유효성과 선내 설비·운영 상태가 함께 확인 대상이 된다."},{"id":"1-13","subject":1,"page":206,"chapter":"4장 · 비상대응 및 응급처치","text":"선내 비상배치표에 포함되는 대표 정보는?","options":["비상시 승무원별 임무와 집합 위치","선원의 개인 소비내역","선박의 월간 유류 구매단가","항만시설 공사 예산"],"explain":"비상배치표는 경보에 따라 누가 어디에서 무슨 일을 하는지 정한다."},{"id":"1-14","subject":1,"page":206,"chapter":"4장 · 비상대응 및 응급처치","text":"비상훈련 뒤 절차 이행에 문제가 확인되면 무엇을 해야 하는가?","options":["문제를 기록하고 시정조치 후 재확인한다","문제가 있었던 기록을 삭제한다","훈련 시간만 늘린다","다음 선대 교체 이전까지 보류한다"],"explain":"훈련은 취약점을 파악하고 개선 결과를 확인하는 데 의미가 있다."},{"id":"1-15","subject":1,"page":206,"chapter":"4장 · 비상대응 및 응급처치","text":"의식이 없는 사람을 발견한 상황에서 접촉 전에 우선 확인할 것은?","options":["현장에 구조자에게도 위험한 요소가 있는지","환자의 보험상품 이름","환자의 평소 식사량","선박의 연간 운항 횟수"],"explain":"현장의 안전을 먼저 확인해야 추가 피해를 예방할 수 있다."},{"id":"1-16","subject":1,"page":206,"chapter":"4장 · 비상대응 및 응급처치","text":"비상 상황의 통신에 중요한 방식은?","options":["핵심 정보를 짧게 전하고 수신 내용을 확인한다","모든 통신을 한 사람이 추측해서 전달한다","현재 위치는 마지막까지 생략한다","보고가 길수록 상황이 항상 잘 통제된다"],"explain":"장소와 상황, 필요한 지원을 명확하게 알리고 수신을 확인한다."},{"id":"1-17","subject":1,"page":206,"chapter":"4장 · 비상대응 및 응급처치","text":"선박 오염사고의 비상대응 준비에 적합한 것은?","options":["초기 보고 경로와 역할을 사전에 정해 훈련한다","보고를 사고 종료 때까지 미룬다","장비 작동 여부는 사고가 나면 처음 확인한다","상황별 담당자를 두지 않는다"],"explain":"초기 보고와 역할 분담을 사전에 정하고 훈련하면 대응 지연을 줄일 수 있다."},{"id":"1-18","subject":1,"page":235,"chapter":"5장 · 해양사고 조사 및 심판","text":"사고 조사에서 보존할 자료로 가장 적절한 것은?","options":["항해기록과 장비 상태 등 사실 자료","관계자 일치 여부를 확인하기 전의 소문","보험료 할인 견적","재발 방지와 무관한 기념사진"],"explain":"초기 사실 자료를 보존해야 사고 경위와 원인을 검증할 수 있다."},{"id":"1-19","subject":1,"page":235,"chapter":"5장 · 해양사고 조사 및 심판","text":"사고 조사에서 직접 원인 외에 살펴볼 사항은?","options":["교육, 절차, 감독 등 배경 요인","사고 당사자의 취미","승무원의 개인 소비 순위","장비 표면의 선호 색상"],"explain":"사고는 직접 행동이나 상태 외에도 조직과 관리 상의 요인에서 비롯될 수 있다."},{"id":"1-20","subject":1,"page":235,"chapter":"5장 · 해양사고 조사 및 심판","text":"해양사고 심판의 기본 원칙에 부합하는 것은?","options":["조사한 증거를 바탕으로 사실을 인정한다","입증되지 않은 풍문을 최우선으로 본다","촬영자료는 언제나 배제한다","관계자 신분으로 원인을 확정한다"],"explain":"증거에 근거해 사실관계를 인정하는 것이 증거심판주의의 핵심이다."},{"id":"1-21","subject":1,"page":235,"chapter":"5장 · 해양사고 조사 및 심판","text":"사고 재발 방지대책의 적정성은 무엇으로 판단하는가?","options":["확인된 원인과 대책이 연결되고 효과를 검증할 수 있는지","대책 문서의 분량이 가장 많은지","사고 책임자만 특정했는지","작업을 모두 원상복구했는지"],"explain":"재발 방지는 확인된 원인을 통제하고 효과를 추적해야 한다."},{"id":"1-22","subject":1,"page":242,"chapter":"6장 · 해양관할권 및 항행권","text":"유엔해양법협약상 영해의 최대 폭은 기선으로부터 얼마인가?","options":["12해리","24해리","100해리","200해리"],"explain":"영해는 기선으로부터 최대 12해리까지 설정할 수 있다."},{"id":"1-23","subject":1,"page":242,"chapter":"6장 · 해양관할권 및 항행권","text":"배타적경제수역의 일반적인 최대 범위는?","options":["기선부터 200해리","기선부터 12해리","기선부터 24해리","기선부터 1,000해리"],"explain":"배타적경제수역은 유엔해양법협약상 기선에서 최대 200해리다."},{"id":"1-24","subject":1,"page":242,"chapter":"6장 · 해양관할권 및 항행권","text":"무해통항을 가장 잘 나타내는 것은?","options":["연안국의 평화·질서·안전을 해치지 않는 통항","어떤 활동도 제한되지 않는 통항","모든 수역에서 허가가 반드시 필요한 통항","외국 군함에만 적용되는 통항"],"explain":"영해에서 연안국의 평화, 질서, 안전을 해치지 않는 통항을 말한다."},{"id":"1-25","subject":1,"page":242,"chapter":"6장 · 해양관할권 및 항행권","text":"접속수역을 설정하는 이유와 관련성이 가장 높은 것은?","options":["관세·재정·출입국·위생에 관한 위반 방지 또는 처벌","공해의 모든 선박에 대한 소유권 취득","해상운임의 국제적 통일","모든 항행의 일률적인 금지"],"explain":"접속수역의 통제 권한은 지정된 법규 위반의 방지 및 처벌과 연결된다."}]},{"name":"해사안전경영론","questions":[{"id":"2-1","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"아차사고를 기록하는 이유는?","options":["피해가 없었던 사건에서도 사고 징후와 원인을 찾을 수 있어서","피해가 없으면 조사할 자료가 없어서","사고 발생 횟수를 정상 작업량으로 바꾸기 위해서","산업재해를 보험 대상에서 제외하기 위해서"],"explain":"아차사고는 실제 피해 없이 끝났어도 위험원이 드러난 사례다."},{"id":"2-2","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"직접적인 인적 원인의 사례는?","options":["운전 중 작업자가 방호장치를 제거했다","감독체계에서 점검 역할이 누락됐다","예산이 연초에 부족했다","교육계획의 승인 절차가 지연됐다"],"explain":"방호장치 제거는 불안전한 행동에 해당한다."},{"id":"2-3","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"직접적인 물적 원인의 사례는?","options":["회전부의 덮개가 파손되어 위험 부위가 노출됐다","신규 작업자가 승인 없이 작업했다","작업자가 통신 내용을 잘못 전달했다","보호구를 착용하지 않았다"],"explain":"회전부 노출은 설비 자체의 불안전한 상태다."},{"id":"2-4","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"사고와 재해의 설명으로 적절한 것은?","options":["사고는 사건을, 재해는 그로 인한 피해를 중심으로 본다","사고에는 발현된 피해가 항상 필요하다","재해는 설비에는 발생할 수 없다","사고는 반드시 고의적이다"],"explain":"사고가 발생해도 피해가 없을 수 있으며 피해가 발생한 경우 재해로 이어진다."},{"id":"2-5","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"시스템 안전을 향상시키는 관리 방법은?","options":["작업과 설비에서 위험요인을 찾고 개선 여부를 확인한다","사고가 없던 작업의 위험은 영구 제외한다","보호구 지급으로 모든 관리 절차를 대체한다","사고 후 원인 조사보다 처벌만 우선한다"],"explain":"예방은 위험을 사전에 파악하고 통제하는 과정이다."},{"id":"2-6","subject":2,"page":250,"chapter":"1장 · 안전·보건의 개요","text":"재해 발생의 배경에 해당하는 사례는?","options":["신규 직원에 대한 교육과 감독이 체계화되지 않았다","돌출된 회전체가 신체에 직접 닿았다","작업자가 장비에서 추락했다","파손된 부재가 바닥으로 떨어졌다"],"explain":"교육과 감독의 미비는 불안전한 행동·상태가 생기는 배경이 될 수 있다."},{"id":"2-7","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"PDCA에서 계획을 실행하는 단계는?","options":["Do","Plan","Check","Act"],"explain":"Plan에서 계획하고 Do에서 실행한다. Check로 결과를 확인한 뒤 Act에서 개선한다."},{"id":"2-8","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"PDCA의 Check에 해당하는 것은?","options":["안전목표 달성 정도를 측정한다","새 안전방침을 최초 수립한다","작업을 계획대로 처음 실시한다","검토 결과를 반영해 체계를 개정한다"],"explain":"Check는 수행 결과와 요구사항의 일치 여부를 확인하는 단계다."},{"id":"2-9","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"안전보건 목표를 검토 가능하게 만드는 방법은?","options":["측정기준과 담당자 및 기한을 정한다","목표 문구에서 수치를 모두 없앤다","문서를 작성한 뒤 현장에는 전달하지 않는다","같은 목표를 결과와 무관하게 반복한다"],"explain":"측정 가능한 기준과 책임·기한이 있으면 실행 여부를 확인할 수 있다."},{"id":"2-10","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"안전보건 경영시스템 심사의 역할은?","options":["시스템이 계획과 기준에 따라 운영되는지 확인한다","작업자의 민감정보를 수집한다","설비 정비기록을 모두 대체한다","사고 결과를 미리 확정한다"],"explain":"심사는 운영 증거를 기준과 대조해 개선사항을 찾는 과정이다."},{"id":"2-11","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"경영검토에서 고려할 자료는?","options":["안전성과와 시정조치의 진행 상태","현장과 무관한 문서의 색상","근무복의 개인 선호도","장비 제품명의 글자 수"],"explain":"경영검토는 성과, 변화, 개선 필요성 등을 검토한다."},{"id":"2-12","subject":2,"page":264,"chapter":"2장 · 안전·보건 경영시스템","text":"시정조치의 효과를 확인하려면?","options":["원인이 줄었는지 추적하고 재발 여부를 확인한다","완료 도장을 찍으면 평가를 종료한다","문제 제기한 사람의 근무지를 바꾼다","최초 기록을 제거한다"],"explain":"조치 시행 여부와 실제 효과를 각각 확인해야 한다."},{"id":"2-13","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"위험성 추정에서 일반적으로 조합하는 두 요소는?","options":["발생 가능성과 피해의 중대성","작업자의 직급과 연령","공정의 길이와 회사 규모","작업장 색과 장비 이름"],"explain":"위험성은 특정 유해·위험요인이 사고로 이어질 가능성과 결과의 중대성으로 평가한다."},{"id":"2-14","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"위험성 평가에서 가장 먼저 해야 하는 핵심 작업은?","options":["유해·위험요인 파악","대책의 효과 확정","평가자료 폐기","검토 없이 잔여 위험 허용"],"explain":"무엇이 위해를 일으킬 수 있는지 알아야 위험성과 대책을 판단할 수 있다."},{"id":"2-15","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"상대적으로 우선할 위험 저감 대책은?","options":["위험공정 자체를 제거한다","설비에 안내 스티커만 부착한다","위험 공정을 그대로 두고 장갑만 지급한다","사고 발생 후 보상 수준만 조정한다"],"explain":"위험원 제거와 대체가 우선이며, 보호구는 다른 통제와 함께 검토한다."},{"id":"2-16","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"대책 후에도 남아 있는 위험을 가리키는 말은?","options":["잔여 위험","허위 위험","최초 위험","통계 오차"],"explain":"잔여 위험은 통제를 시행한 뒤에도 남는 위험이다."},{"id":"2-17","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"정기평가 이후 설비를 변경했다면 무엇이 적절한가?","options":["변경된 작업의 유해·위험요인을 다시 평가한다","작년 평가에서 이미 끝났으므로 그대로 둔다","현장 경험자 의견을 제외한다","설비 종류에 무관하게 같은 수치를 넣는다"],"explain":"설비나 공정의 변경은 새 위험요인을 만들 수 있다."},{"id":"2-18","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"위험성 평가에 작업자가 참여할 때의 이점은?","options":["실제 작업 조건과 반복되는 위험을 반영할 수 있다","법정 검사 없이 설비 사용이 가능해진다","재해 조사 기록이 필요 없어지는 효과가 있다","경영 책임이 작업자에게 모두 이전된다"],"explain":"직접 작업하는 사람은 작업순서와 비정상 상황을 구체적으로 설명할 수 있다."},{"id":"2-19","subject":2,"page":280,"chapter":"3장 · 위험성 평가","text":"평가 결과 우선순위가 높은 위험에 대한 처리 방식은?","options":["감소 대책을 시행하고 감소 여부를 확인한다","종전 빈도수가 낮으면 평가에서 제외한다","장부에만 표시하고 종료한다","검사 전에만 작업자에게 잠시 알린다"],"explain":"우선순위는 자원 배분에 활용하며 대책 이후 평가로 효과를 확인한다."},{"id":"2-20","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"라인형 안전관리조직의 특징은?","options":["일선 관리계통이 안전업무를 함께 수행한다","안전전문 참모만 모든 지휘권을 가진다","현장 관리자에게는 안전 역할이 없다","작업자 개인이 독자적으로 안전기준을 제정한다"],"explain":"라인형은 현장 지휘계통에 안전 책임이 결합된 형태다."},{"id":"2-21","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"스태프형 안전조직의 핵심은?","options":["전문 안전부서가 조사와 자문을 제공한다","생산담당자가 모든 기술 자문을 외주화한다","작업자를 배제한 채 관리체계를 없앤다","별도 기준 없이 작업자 투표로 업무를 결정한다"],"explain":"스태프는 전문성을 바탕으로 계획과 조언을 제공한다."},{"id":"2-22","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"라인·스태프형 조직의 취지로 적절한 것은?","options":["현장 책임과 전문부서의 지원을 결합한다","동일 업무를 무조건 이중 수행한다","현장 지휘계통을 모두 없앤다","안전담당자를 절차에서 배제한다"],"explain":"현장 실행력과 안전 전문성을 함께 확보하는 형태다."},{"id":"2-23","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"작업지시와 안전관리 책임을 명확히 하는 방법은?","options":["역할별 권한과 책임을 정하고 전달한다","사고가 나면 처음으로 담당자를 정한다","경험 많은 작업자의 기억에만 맡긴다","감독자가 바뀔 때 모든 권한이 사라지게 한다"],"explain":"책임과 권한이 명확하면 조치의 담당과 보고경로가 분명해진다."},{"id":"2-24","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"안전보건 의사소통이 잘 작동하는 신호는?","options":["보고된 위험에 조치하고 결과를 현장에 알린다","보고를 받되 검토하지 않는다","보고 횟수가 줄면 위험도 무조건 줄었다고 본다","작업자에게 결과를 공유하지 않는다"],"explain":"보고 이후 조치와 회신이 이뤄져야 현장 개선으로 이어진다."},{"id":"2-25","subject":2,"page":293,"chapter":"4장 · 안전·보건 관리체제","text":"여러 조직이 동시에 작업하는 경우 중요하게 관리할 요소는?","options":["조직별 담당 범위와 작업 간 간섭 위험","각 조직 장비의 색상 구분만","사무실 좌석 순서","작성 문서의 총 글자 수"],"explain":"작업 경계와 책임이 겹치는 곳에서 위험이 누락되지 않도록 조정한다."}]},{"name":"선박자원관리론","questions":[{"id":"3-1","subject":3,"page":318,"chapter":"인적자원관리 1장 · 인적자원관리","text":"선박 인적자원관리에서 우선 고려할 사항은?","options":["역량에 맞게 인원을 배치하고 협업을 조정한다","경험과 무관하게 모든 일을 같은 사람에게 맡긴다","의견 교환을 줄이기 위해 역할을 숨긴다","업무 성과와 관계없이 보고를 금지한다"],"explain":"팀원 역량의 효과적인 배치와 조정이 제한된 선내 자원을 활용하는 기본이다."},{"id":"3-2","subject":3,"page":318,"chapter":"인적자원관리 1장 · 인적자원관리","text":"선내 직무분석의 산출물로 적절한 것은?","options":["직무 내용과 필요한 능력의 명확화","선박 연료소비량 자동 감소","당직 교대시간의 무조건 연장","모든 직무 책임의 동일화"],"explain":"직무분석으로 과업, 책임과 수행 역량을 정리할 수 있다."},{"id":"3-3","subject":3,"page":318,"chapter":"인적자원관리 1장 · 인적자원관리","text":"신규 승무원에게 임무를 맡기기 전에 중요한 것은?","options":["역할, 설비, 비상절차에 대한 숙지 확인","기존 승무원과 같은 지식이 있다고 가정","비상연락망 안내 생략","업무 기록 제한"],"explain":"승선 초기 친숙화는 역할과 장비 및 비상절차를 익히게 한다."},{"id":"3-4","subject":3,"page":318,"chapter":"인적자원관리 1장 · 인적자원관리","text":"팀 자원관리에 유리한 조직문화는?","options":["안전상 우려를 직급과 관계없이 보고할 수 있다","상급자 판단에 관한 확인 질문을 금지한다","초기 징후는 책임 회피를 위해 숨긴다","팀원은 자신의 임무만 알고 주변 상황은 보지 않는다"],"explain":"열린 의사소통은 오류를 조기에 발견하는 데 도움이 된다."},{"id":"3-5","subject":3,"page":327,"chapter":"인적자원관리 2장 · 과업 및 업무량 관리 적응능력","text":"업무가 한꺼번에 몰릴 때 적절한 첫 판단은?","options":["안전 영향과 긴급성에 따라 우선순위를 정한다","모든 작업을 도착 순서대로 처리한다","가장 단순한 작업부터 일괄 시행한다","누가 맡을지 정하지 않고 시작한다"],"explain":"한정된 인력과 시간에서는 위험과 긴급성을 따져 과업을 조정해야 한다."},{"id":"3-6","subject":3,"page":327,"chapter":"인적자원관리 2장 · 과업 및 업무량 관리 적응능력","text":"당직자의 피로가 증가하는 상황에 적절한 조치는?","options":["휴식과 교대를 검토하고 업무량을 재배분한다","피로를 보고하지 않도록 한다","피로가 높아질수록 과업을 추가한다","긴급상황이 발생하기 전까지 항상 같은 일정으로 둔다"],"explain":"피로는 주의력과 판단에 영향을 주므로 일정과 부하를 조정한다."},{"id":"3-7","subject":3,"page":327,"chapter":"인적자원관리 2장 · 과업 및 업무량 관리 적응능력","text":"예상하지 못한 설비 고장이 발생했을 때 기획·조정 방식은?","options":["상황을 재평가해 업무 배치와 우선순위를 갱신한다","최초 계획을 모든 경우에 그대로 실행한다","이전 단계의 정보를 지운다","각 담당자가 서로 모르게 일한다"],"explain":"상황 변화에 맞춰 목표는 유지하되 방법과 자원 배분을 조정한다."},{"id":"3-8","subject":3,"page":327,"chapter":"인적자원관리 2장 · 과업 및 업무량 관리 적응능력","text":"업무 위임을 마칠 때 확인할 내용은?","options":["담당자, 완료 기준과 보고 시점","담당자의 개인적인 선박 선호도","보고를 생략할 이유","직무와 무관한 업무량 평균"],"explain":"담당과 완료 조건이 뚜렷해야 과업 누락을 예방할 수 있다."},{"id":"3-9","subject":3,"page":341,"chapter":"인적자원관리 3장 · 의사소통","text":"폐쇄형 의사소통에 해당하는 것은?","options":["지시를 받은 사람이 복창하고 송신자가 내용을 확인한다","지시한 뒤 수신 여부를 일절 확인하지 않는다","수신자가 들은 내용을 혼자 추정한다","구두 지시의 핵심 수치를 생략한다"],"explain":"복창과 확인은 송신과 수신 사이의 차이를 교정하는 방법이다."},{"id":"3-10","subject":3,"page":341,"chapter":"인적자원관리 3장 · 의사소통","text":"교대 인계에서 중요한 정보는?","options":["장비 상태, 진행 중 작업과 미해결 이상","이전 당직의 개인 일정","당직자 취향에 맞춘 잡담","확인 없이 정상이라고 쓰는 관행"],"explain":"인계는 다음 당직이 현재 상태와 주의점을 이어받는 과정이다."},{"id":"3-11","subject":3,"page":341,"chapter":"인적자원관리 3장 · 의사소통","text":"수신한 지시가 서로 다르게 해석될 수 있을 때 적절한 행동은?","options":["즉시 질문해 뜻을 명확히 하고 확인한다","가능성이 높은 뜻으로 추정해 실행한다","아무런 보고 없이 모든 작업을 종료한다","두 해석을 동시에 실행한다"],"explain":"의미가 불명확한 지시를 확인하면 작업 오류를 막을 수 있다."},{"id":"3-12","subject":3,"page":344,"chapter":"인적자원관리 4장 · 의사결정기술","text":"여러 대안에서 안전한 의사결정을 하려면?","options":["목표와 제약을 명확히 하고 대안별 위험을 비교한다","첫 대안을 항상 채택한다","유리한 정보만 취합한다","결론을 내린 뒤 자료를 무조건 폐기한다"],"explain":"정보 수집, 대안 비교, 실행과 확인이 판단을 뒷받침한다."},{"id":"3-13","subject":3,"page":344,"chapter":"인적자원관리 4장 · 의사결정기술","text":"상황인식이 정확히 이루어진 경우는?","options":["현재 상태를 이해하고 이후 변화를 예상한다","계기 값을 읽되 의미를 고려하지 않는다","과거 기록만 보고 현재 징후를 제외한다","계기마다 값이 달라도 대조하지 않는다"],"explain":"상황인식에는 정보의 지각, 이해, 미래 상태의 예상이 포함된다."},{"id":"3-14","subject":3,"page":344,"chapter":"인적자원관리 4장 · 의사결정기술","text":"기존 판단과 맞지 않는 정보가 새로 들어오면?","options":["정보를 교차 확인하고 필요하면 결정을 수정한다","처음과 다른 정보는 모두 무시한다","다른 사람의 의견을 기록하지 않는다","현재 결정의 유효성을 확인하지 않는다"],"explain":"새 정보는 초기 가정의 수정과 잘못된 결정의 방지를 돕는다."},{"id":"3-15","subject":3,"page":360,"chapter":"물적자원관리 1장 · 선박기기","text":"ARPA가 수행하는 대표 기능은?","options":["레이더 표적의 추적과 충돌 위험 판단 보조","기관 윤활유 압력 조정","선박 흘수 직접 변경","구명정 진수 제어"],"explain":"ARPA는 추적 표적의 움직임에서 최근접 거리와 시간 등을 계산한다."},{"id":"3-16","subject":3,"page":360,"chapter":"물적자원관리 1장 · 선박기기","text":"AIS가 제공하는 기능은?","options":["선박 식별 및 항행정보 교환","주기관의 연료 분사 보정","선체 내부 부식량 직접 측정","무전 통신 외의 모든 장비 대체"],"explain":"AIS는 주변 선박 등에 식별과 항행정보를 전송한다."},{"id":"3-17","subject":3,"page":360,"chapter":"물적자원관리 1장 · 선박기기","text":"ECDIS의 대표 용도는?","options":["전자해도와 위치를 이용한 항해계획 및 감시","선내 임금계산","발전기 냉각수 순환","연료탱크의 자체 세정"],"explain":"ECDIS는 전자해도를 기반으로 항로를 계획하고 위치와 항행을 감시하는 장비다."},{"id":"3-18","subject":3,"page":367,"chapter":"물적자원관리 2장 · 선박구조","text":"수밀격벽의 주요 역할은?","options":["침수의 구획 간 확대를 제한한다","축계의 회전 속도를 유지한다","기관의 열효율을 직접 증가시킨다","모든 설비의 전기절연을 담당한다"],"explain":"수밀격벽은 수밀 구획을 형성해 침수를 제한한다."},{"id":"3-19","subject":3,"page":367,"chapter":"물적자원관리 2장 · 선박구조","text":"이중저 구조의 기능에 가장 적합한 것은?","options":["외판 손상 시 침수 확대를 줄이는 데 기여한다","항해사 당직시간을 단축한다","통신기의 가용 주파수를 늘린다","선내 공조의 유량을 감지한다"],"explain":"이중저는 외저부와 내저부 사이에 공간이 있는 구조로 선체 보호 등에 기여한다."},{"id":"3-20","subject":3,"page":367,"chapter":"물적자원관리 2장 · 선박구조","text":"늑골의 구조 기능에 가까운 것은?","options":["선측 외판을 보강하고 횡방향 강성을 높인다","프로펠러를 회전시킨다","전기계통의 접지를 유지한다","연료유 탱크 수위를 측정한다"],"explain":"늑골은 선체의 횡방향 골조로 외판을 보강한다."},{"id":"3-21","subject":3,"page":376,"chapter":"물적자원관리 3장 · 선박관리시스템","text":"계획정비시스템(PMS)의 주된 목적은?","options":["정비주기와 이력을 관리하여 고장을 예방한다","고장 후에만 모든 작업을 시작한다","정비문서를 운전일지에서 제거한다","기기별 중요도를 모두 같게 취급한다"],"explain":"PMS는 설비의 정비 일정과 수행 기록을 관리하는 데 쓰인다."},{"id":"3-22","subject":3,"page":376,"chapter":"물적자원관리 3장 · 선박관리시스템","text":"상태기반 정비의 판단 자료로 적절한 것은?","options":["베어링 진동과 온도의 추세","운전원의 직급만","일정과 관계없는 선박 이름","기기의 표면 색상만"],"explain":"상태기반 정비는 계측 추세와 이상 징후로 개입 시점을 정한다."},{"id":"3-23","subject":3,"page":376,"chapter":"물적자원관리 3장 · 선박관리시스템","text":"중요 설비의 정비를 마친 뒤 적절한 조치는?","options":["기능을 확인하고 작업내용과 결과를 기록한다","점검 없이 운전원에게 넘긴다","고장 원인과 교체품 내역을 없앤다","기준값을 확인하지 않고 정상이라 판단한다"],"explain":"기능시험과 이력 기록을 통해 복구 상태와 다음 정비 근거를 남긴다."},{"id":"3-24","subject":3,"page":376,"chapter":"물적자원관리 3장 · 선박관리시스템","text":"예비품 보유량을 정할 때 살펴야 할 것은?","options":["기기 중요도, 교체 이력과 조달기간","창고의 벽 색상","사용설명서의 전체 페이지 수","근무자의 출신 학교"],"explain":"고장 영향과 부품 조달기간을 반영해야 장기 운전중단을 예방할 수 있다."},{"id":"3-25","subject":3,"page":376,"chapter":"물적자원관리 3장 · 선박관리시스템","text":"계획정비 주기가 다른 복수의 장비를 관리할 때 적절한 방식은?","options":["장비별 운전시간 또는 달력 기준에 따라 점검 기한을 관리한다","선박 전체에 동일한 분해 주기를 강제한다","정비를 끝낼 때마다 다음 기한을 지운다","문제가 없으면 부품 조달기간과 관계없이 정비를 삭제한다"],"explain":"장비별 주기와 사용 조건을 기록하면 기한 경과를 예방할 수 있다."}]},{"name":"산업안전관리","questions":[{"id":"4-1","subject":4,"page":392,"chapter":"1장 · 안전의 의의","text":"산업안전관리의 목적은?","options":["재해를 예방해 사람과 재산의 피해를 줄인다","보험 가입만으로 위험을 통제한다","생산설비 기록을 모두 없앤다","안전사고를 생산 실적으로 보정한다"],"explain":"안전관리는 체계적인 예방활동으로 생명과 재산을 보호한다."},{"id":"4-2","subject":4,"page":394,"chapter":"2장 · 재해의 구분","text":"설비에서 떨어진 부품이 작업자의 신체에 닿아 다친 경우 사고 형태로 가장 가까운 것은?","options":["물체에 맞음","끼임","무너짐","감전"],"explain":"낙하하거나 날아온 물체에 접촉한 것은 물체에 맞음에 해당한다."},{"id":"4-3","subject":4,"page":396,"chapter":"3장 · 사고이론","text":"하인리히 도미노 이론에서 재해 방지에 직접 활용하는 관점은?","options":["사고 과정의 연쇄에서 위험 요소를 제거한다","사고는 항상 단일한 원인만 가진다","부상 후 치료만 하면 사고가 예방된다","사고는 작업환경과 관계가 없다"],"explain":"연쇄의 불안전한 행동·상태를 끊으면 사고를 예방할 수 있다는 관점이다."},{"id":"4-4","subject":4,"page":396,"chapter":"3장 · 사고이론","text":"하인리히의 1:29:300에서 300이 가리키는 것은?","options":["부상으로 이어지지 않은 사고","중상 또는 사망 재해","경상 재해","손실액의 상한"],"explain":"교재의 경험적 비율에서 1은 중상, 29는 경상, 300은 무상해 사고를 나타낸다."},{"id":"4-5","subject":4,"page":400,"chapter":"4장 · 안전검사","text":"위험 기계·기구에 대한 안전검사의 취지는?","options":["기계·기구의 안전성능이 검사기준에 적합한지 확인한다","설비 수리비만 계산한다","제조사별 판매량을 확인한다","사용 근로자의 인사평가를 한다"],"explain":"안전검사는 사용 중인 대상 기계·기구의 안전성능을 확인하는 절차다."},{"id":"4-6","subject":4,"page":404,"chapter":"5장 · 안전성 사전평가 및 관리계획","text":"작업에 새 설비를 투입하기 전에 적절한 조치는?","options":["설비에서 생길 위험과 필요한 관리대책을 사전에 검토한다","최초 고장까지 위험 식별을 보류한다","운전원 숙련도로 사전 검토를 대체한다","동종 설비의 위험은 항상 같다고 본다"],"explain":"도입 단계에서 평가하면 설계·설치 단계에서 위험을 줄일 수 있다."},{"id":"4-7","subject":4,"page":407,"chapter":"6장 · 재해조사 및 예방","text":"재해조사의 목적에 가장 적합한 것은?","options":["발생 경위와 원인을 밝혀 재발을 예방한다","사고를 보고한 사람을 조사에서 배제한다","유사 재해의 자료를 폐기한다","책임자 선정만으로 조사를 종결한다"],"explain":"사고 경위, 직접 원인과 근본 원인을 함께 검토해 대책을 수립한다."},{"id":"4-8","subject":4,"page":407,"chapter":"6장 · 재해조사 및 예방","text":"재해조사에서 현장상태 기록이 필요한 이유는?","options":["사고 이후 환경 변화로 사라질 수 있는 증거를 남기기 위해서","현장 정보 없이 사고의 결론을 먼저 정하기 위해서","사고 관계자의 의견을 배제하기 위해서","기록을 하자마자 설비를 재가동하기 위해서"],"explain":"기록은 조사 시점의 상태와 이후 변경을 구분하는 근거가 된다."},{"id":"4-9","subject":4,"page":419,"chapter":"7장 · 재해통계와 재해비용","text":"도수율이 표시하는 값은?","options":["총근로 100만 시간당 재해건수","총근로 1,000시간당 근로손실일수","근로자 100명당 월평균 근로시간","사고 한 건당 평균 보험금"],"explain":"도수율은 재해건수를 총근로시간으로 나눈 뒤 100만을 곱한다."},{"id":"4-10","subject":4,"page":419,"chapter":"7장 · 재해통계와 재해비용","text":"강도율이 표시하는 값은?","options":["총근로 1,000시간당 근로손실일수","총근로 100만 시간당 재해건수","근로자 한 명당 위험성 평가 횟수","사고 신고 후 점검시간"],"explain":"강도율은 근로손실일수로 재해의 심각성을 나타낸다."},{"id":"4-11","subject":4,"page":425,"chapter":"8장 · 안전점검","text":"일상 안전점검에서 위험 상태를 확인하면 적절한 조치는?","options":["위험에 맞게 사용을 제한하고 담당자에게 보고한다","정기점검 시점까지 그대로 사용한다","점검표에서 이상 여부를 생략한다","교대자가 발견할 때까지 보류한다"],"explain":"점검의 목적은 이상 상태를 조기에 발견하고 시정하는 것이다."},{"id":"4-12","subject":4,"page":429,"chapter":"9장 · 안전진단","text":"안전진단에 가장 알맞은 설명은?","options":["잠재 위험과 관리상 문제를 체계적으로 분석한다","매일 장비의 외관만 훑어본다","설비의 감가상각률을 산정한다","작업자의 휴가 선호를 조사한다"],"explain":"안전진단은 잠재적 위험을 파악해 개선 방향을 도출한다."},{"id":"4-13","subject":4,"page":431,"chapter":"10장 · 안전활동 및 무재해운동","text":"작업 전 위험예지 활동의 목적은?","options":["팀이 위험을 공유하고 행동대책을 정한다","공정 시간을 기록하는 데만 쓴다","작업자의 휴게시간을 축소한다","위험 신고자의 이름을 공개한다"],"explain":"작업자가 스스로 현장의 위험을 찾고 실행할 예방 행동을 논의한다."},{"id":"4-14","subject":4,"page":440,"chapter":"11장 · 안전심리와 사고","text":"익숙한 작업에서 위험을 과소평가하는 상황에 적절한 조치는?","options":["중요 위험과 확인 항목을 작업 전에 다시 공유한다","숙련자에게 점검을 면제한다","오랫동안 사고가 없으면 점검을 폐지한다","시간 절약을 위해 보고 없이 절차를 생략한다"],"explain":"익숙한 작업에서도 주의 저하를 보완할 확인 절차가 필요하다."},{"id":"4-15","subject":4,"page":450,"chapter":"12장 · 산업안전교육","text":"안전교육이 실제 작업에 반영됐는지 확인하는 방법은?","options":["실습 또는 현장 관찰로 절차 수행을 확인한다","교육자료 표지 색만 확인한다","교육시간을 길게 편성하면 검증을 끝낸다","참석자 수만으로 작업역량을 판단한다"],"explain":"교육 효과는 학습 내용을 실제 수행으로 확인하는 것이 적절하다."},{"id":"4-16","subject":4,"page":452,"chapter":"13장 · 생산성과 안전성","text":"생산성과 안전성을 함께 높이는 개선은?","options":["위험한 수작업을 개선해 사고와 공정 중단을 줄인다","시간 단축을 위해 필수 점검을 생략한다","불량이나 사고가 생기면 기록하지 않는다","작업자가 위험구역에 빨리 접근하도록 방호물을 제거한다"],"explain":"안전 개선은 작업 중단과 재작업 등의 손실도 줄일 수 있다."},{"id":"4-17","subject":4,"page":453,"chapter":"14장 · 안전표지","text":"안전모 착용을 요구하는 안전보건표지는 어느 종류인가?","options":["지시표지","금지표지","경고표지","안내표지"],"explain":"지시표지는 작업자가 지켜야 하는 행동을 나타낸다."},{"id":"4-18","subject":4,"page":453,"chapter":"14장 · 안전표지","text":"출입금지 표지가 전달하는 내용은?","options":["해당 구역에 들어가지 말아야 한다","해당 구역이 구급장비 보관 장소다","해당 구역에 보호구를 두면 안 된다","자유롭게 출입할 수 있는 대기 구역이다"],"explain":"금지표지는 위험을 예방하기 위해 금지하는 행동을 표시한다."},{"id":"4-19","subject":4,"page":457,"chapter":"15장 · 방호장치","text":"기계의 회전 위험부에 고정 덮개를 설치하는 목적은?","options":["신체가 위험부에 접근하지 못하게 한다","회전부의 연료소비율을 측정한다","전동기 출력을 높인다","기계 사용시간을 자동 기록한다"],"explain":"고정 덮개는 사람과 위험 부위 사이에 물리적 장벽을 둔다."},{"id":"4-20","subject":4,"page":457,"chapter":"15장 · 방호장치","text":"연동식 방호장치의 대표 동작은?","options":["방호문이 열리면 위험 동작을 방지하거나 정지시킨다","방호문이 열린 경우 위험 동작이 더 빨라진다","방호문 개폐가 장비 동작과 언제나 무관하다","정비기록만 출력한다"],"explain":"연동장치는 방호 상태와 장비 작동을 연결한다."},{"id":"4-21","subject":4,"page":459,"chapter":"16장 · 보호구","text":"보호구 선택에서 우선 확인할 사항은?","options":["위험유형에 맞는 성능과 착용 적합성","최저 가격만","작업복과 색상이 같은지","사용자의 직책에 맞는 외형인지"],"explain":"보호구는 위험에 맞는 종류와 성능을 갖추고 적절히 착용해야 한다."},{"id":"4-22","subject":4,"page":461,"chapter":"17장 · 작업기준","text":"작업기준을 작성할 때 포함하기 적절한 정보는?","options":["작업순서, 위험요인과 이상 시 대응","개인 인사고과","해당 공정과 관계없는 회계 자료","최종 성과만"],"explain":"안전한 작업기준에는 순서와 시행 조건 및 비정상 상황의 조치가 들어간다."},{"id":"4-23","subject":4,"page":461,"chapter":"17장 · 작업기준","text":"설비와 작업방법이 달라진 뒤 적절한 조치는?","options":["변경된 위험을 검토해 작업기준을 갱신하고 공유한다","이전 기준을 그대로 적용한다","현장 교육을 생략한다","변경 사항을 책임자에게만 남긴다"],"explain":"변경관리에는 표준작업의 개정과 현장 전달이 포함된다."},{"id":"4-24","subject":4,"page":464,"chapter":"18장 · 인간과 기계의 시스템","text":"조작 오류를 줄이는 제어판 설계는?","options":["표시와 조작부의 대응이 명확하고 구별하기 쉽다","모든 버튼을 같은 이름으로 만든다","서로 다른 기능을 같은 위치에 중첩한다","경보 원인을 알 수 없도록 표시한다"],"explain":"기능과 조작부의 대응이 분명하면 혼동과 오류가 줄어든다."},{"id":"4-25","subject":4,"page":464,"chapter":"18장 · 인간과 기계의 시스템","text":"인간–기계 시스템의 피드백에 해당하는 것은?","options":["조작 후 장비 상태 변화가 화면에 표시된다","조작 입력을 받지만 결과를 표시하지 않는다","사용자에게 장비의 상태가 전달되지 않는다","정상과 이상을 동일하게 표시한다"],"explain":"피드백은 조작 결과를 사용자에게 알려 다음 판단을 돕는다."}]}];
+import * as accounts from './accounts.mjs';
+let BANK = [];
 const $ = (selector) => document.querySelector(selector);
 const app = $('#app');
 const stages = [
@@ -19,62 +19,28 @@ const stages = [
   ['과목별 시험', '한 과목 · 25문항 · 25분'],
   ['실전 모의고사', '5과목 · 125문항 · 125분']
 ];
-const question = new Map(BANK.flatMap((subject) => subject.questions.map((q) => [q.id, q])));
+let question = new Map();
 const digits = '①②③④';
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let profile = '';
 let state = { current: null, history: [] };
 let revision = '';
 let mode = 0, subject = 0, chapter = '';
-let busy = false, queue = Promise.resolve(), blocked = false;
+let admin = false, queue = Promise.resolve(), blocked = false;
 
 function notice(message = '') { $('#notice').textContent = message; }
-const allowedBirthdays = new Set(["c6cc77a95c880270254fea481c698843179d9619a883063453a0bddcd1cbef03","7996886217e90c857bb33ef34d561eb43c267bca49a0ae645c2193b4b75f383c"]);
-async function isAllowedBirthday(code) {
-  const fingerprint = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ship-safety-exam/allowed/' + code));
-  const hex = Array.from(new Uint8Array(fingerprint), (byte) => byte.toString(16).padStart(2, '0')).join('');
-  return allowedBirthdays.has(hex);
-}
-function validDate(code) {
-  if (!/^\d{6}$/.test(code)) return false;
-  const year = 2000 + Number(code.slice(0, 2));
-  const month = Number(code.slice(2, 4));
-  const day = Number(code.slice(4));
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
-async function progress(operation, code, data) {
-  if (!SYNC) {
-    const key = 'ship-safety:' + code;
-    if (operation === 'load') return JSON.parse(localStorage.getItem(key) || '{"state":null,"revision":""}');
-    const record = { state: data, revision: String(Date.now()) };
-    localStorage.setItem(key, JSON.stringify(record));
-    return record;
-  }
-  const res = await fetch('/api/progress', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ operation, code, state: data, revision })
-  });
-  if (res.status === 409) {
-    const error = new Error('다른 기기에서 먼저 저장했습니다. 다시 접속하면 최신 기록을 불러옵니다.');
-    error.conflict = true;
-    throw error;
-  }
-  if (!res.ok) throw new Error('저장 서버에 연결할 수 없습니다.');
-  return res.json();
-}
 function save() {
   const snapshot = structuredClone(state);
+  const owner = profile;
   queue = queue.then(async () => {
-    if (blocked) return;
+    if (blocked || !owner || owner !== profile) return;
     try {
-      const result = await progress('save', profile, snapshot);
-      revision = result.revision;
-      notice(SYNC ? '진도 저장됨' : '이 브라우저에 저장됨');
+      revision = await accounts.save(owner, snapshot, revision);
+      notice('진도 저장됨');
     } catch (error) {
-      blocked = Boolean(error.conflict);
-      notice(error.message + (blocked ? '' : ' 다음 동작에서 다시 저장합니다.'));
+      blocked = Boolean(error.conflict || error.code === 'permission-denied');
+      notice(error.conflict ? '다른 기기에 최신 진도가 있어요. 화면을 새로고침해 주세요.' :
+        blocked ? '저장 권한이 없어요. 로그인과 승인 상태를 확인해 주세요.' : '저장하지 못했어요. 다음 동작에서 다시 시도합니다.');
     }
   });
   return queue;
@@ -123,29 +89,109 @@ function finish() {
   save();
   renderResults();
 }
-function showLogin() {
-  app.innerHTML = '<section class="card"><h2>이어서 풀기</h2><p class="quiet">' +
-    (SYNC ? '다른 기기에서도 같은 생년월일을 입력하면 진도를 불러옵니다.' : '승인된 생년월일만 입장할 수 있습니다. 진도는 현재 기기와 브라우저에 저장됩니다.') +
-    '</p><form id="login" class="row"><label for="dob">생년월일</label><input required name="dob" id="dob" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" placeholder="YYMMDD"><button class="primary">시작</button></form></section>';
-  $('#login').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const code = $('#dob').value.trim();
-    if (!validDate(code)) return notice('생년월일을 YYMMDD 형식으로 입력해 주세요.');
-    if (busy) return;
-    busy = true;
-    try {
-      if (!(await isAllowedBirthday(code))) return notice('아직 승인되지 않은 생년월일입니다. 관리자에게 승인을 요청해 주세요.');
-      notice();
-      const loaded = await progress('load', code);
-      profile = code;
-      revision = loaded.revision;
-      state = loaded.state || { current: null, history: [] };
-      blocked = false;
-      if (state.current && !state.current.done && state.current.deadline && state.current.deadline <= Date.now()) finish();
-      else renderHome();
-    } catch (error) { notice(error.message); }
-    finally { busy = false; }
+function action(text, callback, parent = app) {
+  const btn = document.createElement('button');
+  btn.textContent = text;
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    notice();
+    try { await callback(); }
+    catch (err) { notice(err.code === 'auth/popup-closed-by-user' ? '로그인 창이 닫혔어요. 다시 시도해 주세요.' : '처리하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+    finally { btn.disabled = false; }
   });
+  parent.append(btn);
+}
+
+function showGate(user, status) {
+  const description = !user ? '구글로 로그인한 뒤 접근을 신청할 수 있어요.' :
+    status === 'pending' ? '관리자 승인 대기 중입니다. 승인되면 자동으로 열려요.' :
+    status === 'error' ? '승인 상태를 확인할 수 없어요. 연결을 확인하고 새로고침해 주세요.' :
+    status === 'revoked' ? '접근 권한이 회수됐어요. 관리자에게 문의해 주세요.' :
+    '신청하면 관리자가 계정 이메일을 확인해요.';
+  app.innerHTML = '<section class="card"><h2>모의고사 이용하기</h2><p>' + description + '</p><div class="row"></div></section>';
+  const row = app.querySelector('.row');
+  if (!user) action('Google로 로그인', accounts.login, row);
+  else {
+    if (!status) action('접근 신청', accounts.requestAccess, row);
+    action('로그아웃', accounts.logout, row);
+  }
+}
+
+async function showAdmin() {
+  if (!admin) return;
+  app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2><button data-action="home">풀이 목록</button></div><p>신청자의 이메일을 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
+  const list = $('#requests');
+  action('새로고침', showAdmin, list);
+  const items = (await accounts.requests()).sort((a,b) => Number(b.status === 'pending') - Number(a.status === 'pending'));
+  if (!list.isConnected) return;
+  if (!items.length) list.append(document.createTextNode(' 아직 접수된 신청이 없어요.'));
+  for (const item of items) {
+    const row = document.createElement('div');
+    row.className = 'row between';
+    const label = { pending: '승인 대기', approved: '승인됨', revoked: '회수됨' }[item.status];
+    row.append(document.createTextNode(item.email + ' · ' + label));
+    action(item.status === 'approved' ? '권한 회수' : '승인', async () => {
+      await accounts.decide(item.id, item.status === 'approved' ? 'revoked' : 'approved');
+      await showAdmin();
+    }, row);
+    list.append(row);
+  }
+}
+
+async function importLocal() {
+  if (revision) return notice('이미 계정에 진도가 있어 기존 기록을 덮어쓰지 않았어요.');
+  const code = prompt('이 브라우저에서 이전에 사용한 생년월일 6자리를 입력하세요. 입력값은 서버에 보내지 않습니다.');
+  if (code === null) return;
+  if (!/^\d{6}$/.test(code)) return notice('6자리 숫자를 입력해 주세요.');
+  let legacy;
+  try { legacy = JSON.parse(localStorage.getItem('ship-safety:' + code) || 'null')?.state; }
+  catch { return notice('이 브라우저의 이전 진도를 읽지 못했어요.'); }
+  if (!legacy || !Array.isArray(legacy.history) ||
+      (legacy.current && (!Array.isArray(legacy.current.items) || !legacy.current.items.every(item => question.has(item.id))))) {
+    return notice('이 브라우저에서 가져올 수 있는 이전 진도를 찾지 못했어요.');
+  }
+  if (!confirm('이 브라우저에 저장된 이전 진도를 현재 구글 계정으로 복사할까요?')) return;
+  const owner = profile;
+  try {
+    const updated = await accounts.save(owner, legacy, '');
+    if (owner !== profile) return;
+    revision = updated;
+    state = legacy;
+    renderHome();
+    notice('이전 진도를 가져왔어요. 브라우저의 원본은 그대로 두었습니다.');
+  } catch { notice('진도를 가져오지 못했어요. 이미 저장된 계정 기록은 덮어쓰지 않았습니다.'); }
+}
+
+let epoch = 0;
+async function showAccount(user, status, isAdmin) {
+  const id = ++epoch;
+  profile = '';
+  BANK = [];
+  question.clear();
+  state = { current: null, history: [] };
+  revision = '';
+  blocked = false;
+  admin = Boolean(isAdmin);
+  notice();
+  if (!user || (status !== 'approved' && !admin)) return showGate(user, status);
+  app.innerHTML = '<p>문제와 진도를 불러오는 중이에요.</p>';
+  try {
+    const [bank, progress] = await accounts.load(user.uid);
+    if (id !== epoch) return;
+    BANK = bank;
+    question = new Map(BANK.flatMap(subject => subject.questions.map(q => [q.id, q])));
+    profile = user.uid;
+    revision = progress.revision;
+    state = progress.state || state;
+    if (state.current && !state.current.done && state.current.deadline && state.current.deadline <= Date.now()) finish();
+    else renderHome();
+  } catch {
+    if (id !== epoch) return;
+    app.innerHTML = '<section class="card"><h2>문제나 진도를 불러오지 못했어요.</h2><div class="row"></div></section>';
+    const row = app.querySelector('.row');
+    action('다시 시도', () => showAccount(user, status, isAdmin), row);
+    action('로그아웃', accounts.logout, row);
+  }
 }
 function renderHome() {
   const current = state.current;
@@ -154,9 +200,11 @@ function renderHome() {
     '</div></div><button data-action="resume">' + (current.done ? '결과 보기' : '이어서 풀기') + '</button></section>' : '';
   const history = state.history.length ? '<section class="card"><h3>최근 채점 기록</h3><ol>' +
     state.history.slice(0, 8).map((item) => '<li>' + new Date(item.date).toLocaleDateString('ko-KR') + ' · ' +
-      stages[item.mode][0] + ' · ' + item.average + '점' + (item.mode === 2 ? (item.pass ? ' · 합격' : ' · 불합격') : '') + '</li>').join('') +
+      stages[item.mode][0] + ' · ' + escape(item.average) + '점' + (item.mode === 2 ? (item.pass ? ' · 합격' : ' · 불합격') : '') + '</li>').join('') +
     '</ol></section>' : '';
-  app.innerHTML = resume + '<section class="card"><div class="row between"><h2>풀이 시작</h2><button data-action="logout">나가기</button></div>' +
+  app.innerHTML = resume + '<section class="card"><div class="row between"><h2>풀이 시작</h2><div class="row">' +
+    (admin ? '<button data-action="admin">접근 승인 관리</button>' : '') +
+    '<button data-action="logout">로그아웃</button></div></div>' +
     '<div class="grid">' + stages.map(([title, desc], i) => '<button class="mode" data-mode="' + i + '" aria-pressed="' +
       (mode === i) + '">' + title + '<span>' + desc + '</span></button>').join('') + '</div>' +
     (mode < 2 ? '<label class="field">과목<select id="subject">' +
@@ -165,7 +213,7 @@ function renderHome() {
       [...new Set(BANK[subject].questions.map((q) => q.chapter))].map((name) => '<option' + (chapter === name ? ' selected' : '') + '>' + escape(name) + '</option>').join('') +
       '</select></label>' : '') +
     (mode === 2 ? '<p class="quiet">과목별 40점 이상 · 전 과목 평균 60점 이상이면 합격</p>' : '') +
-    '<button class="primary" data-action="start">시작하기</button></section>' + history;
+    '<button class="primary" data-action="start">시작하기</button></section>' + history + (!revision ? '<section class="card"><button data-action="import">이 브라우저의 이전 진도 가져오기</button></section>' : '');
 }
 function explanation(q, picked) {
   const reference = q.subject === 0 && q.page === 159
@@ -232,12 +280,16 @@ app.addEventListener('click', async (event) => {
   const exam = state.current;
   if (selectedMode !== undefined) { mode = Number(selectedMode); renderHome(); return; }
   if (action === 'logout') {
-    await queue;
-    profile = '';
-    state = { current: null, history: [] };
-    showLogin();
+    try { await queue; await accounts.logout(); }
+    catch { notice('로그아웃하지 못했어요. 다시 시도해 주세요.'); }
     return;
   }
+  if (action === 'admin') {
+    try { await showAdmin(); }
+    catch { notice('신청 목록을 불러오지 못했어요. 새로고침해 주세요.'); }
+    return;
+  }
+  if (action === 'import') return importLocal();
   if (action === 'home') return renderHome();
   if (action === 'start') return start();
   if (action === 'resume') return renderExam();
@@ -255,7 +307,10 @@ app.addEventListener('click', async (event) => {
   if (choice !== undefined || index !== undefined || action) { save(); renderExam(); }
 });
 setInterval(tick, 500);
-showLogin();
+app.innerHTML = '<p>로그인 상태를 확인하는 중이에요.</p>';
+accounts.init(showAccount).catch(() => {
+  app.innerHTML = '<section class="card"><h2>로그인 연결 준비 중</h2><p>관리자가 인증 설정을 완료한 뒤 이용할 수 있어요.</p></section>';
+});
 
 </script>
 </html>
