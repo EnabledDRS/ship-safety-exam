@@ -96,32 +96,44 @@ function action(text, callback, parent = app) {
     btn.disabled = true;
     notice();
     try { await callback(); }
-    catch (err) { notice(err.code === 'auth/popup-closed-by-user' ? '로그인 창이 닫혔어요. 다시 시도해 주세요.' : '처리하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+    catch (err) { notice(err.message === 'Request failed' || err instanceof TypeError ? '처리하지 못했어요. 잠시 후 다시 시도해 주세요.' : err.message); }
     finally { btn.disabled = false; }
   });
   parent.append(btn);
 }
 
+let adminPanel = false;
 function showGate(user, status) {
-  const description = !user ? '구글로 로그인한 뒤 접근을 신청할 수 있어요.' :
-    status === 'pending' ? '관리자 승인 대기 중입니다. 승인되면 자동으로 열려요.' :
-    status === 'error' ? '승인 상태를 확인할 수 없어요. 연결을 확인하고 새로고침해 주세요.' :
-    status === 'revoked' ? '접근 권한이 회수됐어요. 관리자에게 문의해 주세요.' :
-    '신청하면 관리자가 계정 이메일을 확인해요.';
-  app.innerHTML = '<section class="card"><h2>모의고사 이용하기</h2><p>' + description + '</p><div class="row"></div></section>';
+  const description = status === 'error' ? '연결을 확인하고 새로고침해 주세요.' :
+    !user ? '생년월일 6자리를 입력해 접근을 신청하세요.' :
+    status === 'pending' ? '관리자 승인 대기 중이에요. 승인되면 이 화면에서 자동으로 열려요.' :
+    '접근이 회수됐어요. 관리자에게 문의해 주세요.';
+  app.innerHTML = '<section class="card"><h2>모의고사 이용하기</h2><p>' + description + '</p>' +
+    (user ? '<p>신청 번호: <strong>' + escape(user.uid) + '</strong></p>' :
+    '<label class="field">생년월일 (YYMMDD)<input id="birthday" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="예: 990101"></label>') +
+    '<div class="row"></div></section>';
   const row = app.querySelector('.row');
-  if (!user) action('Google로 로그인', accounts.login, row);
-  else {
-    if (!status) action('접근 신청', accounts.requestAccess, row);
-    action('로그아웃', accounts.logout, row);
+  if (!user) {
+    action('접근 신청', () => accounts.requestAccess($('#birthday').value.trim()), row);
+    action('다른 기기 진도 연결', async () => {
+      const key = prompt('승인된 기기의 개인 연결 키를 입력하세요.');
+      if (key) await accounts.connect(key.trim().toLowerCase());
+    }, row);
   }
+  action('관리자', async () => {
+    const key = prompt('이 사이트의 관리자 키를 입력하세요. 구글 계정 비밀번호가 아니에요.');
+    if (!key) return;
+    await accounts.adminLogin(key.trim());
+    adminPanel = true;
+    await showAdmin();
+  }, row);
 }
-
 async function showAdmin() {
-  if (!admin) return;
-  app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2><button data-action="home">풀이 목록</button></div><p>신청자의 이메일을 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
+  if (!adminPanel) return;
+  app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2></div><p>생년월일과 신청 번호를 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
   const list = $('#requests');
   action('새로고침', showAdmin, list);
+  action('관리자 나가기', async () => { adminPanel=false; await accounts.adminLogout(); }, list);
   const items = (await accounts.requests()).sort((a,b) => Number(b.status === 'pending') - Number(a.status === 'pending'));
   if (!list.isConnected) return;
   if (!items.length) list.append(document.createTextNode(' 아직 접수된 신청이 없어요.'));
@@ -129,7 +141,7 @@ async function showAdmin() {
     const row = document.createElement('div');
     row.className = 'row between';
     const label = { pending: '승인 대기', approved: '승인됨', revoked: '회수됨' }[item.status];
-    row.append(document.createTextNode(item.email + ' · ' + label));
+    row.append(document.createTextNode(item.receipt + (item.birthday ? ' · ' + item.birthday : '') + ' · ' + label));
     action(item.status === 'approved' ? '권한 회수' : '승인', async () => {
       await accounts.decide(item.id, item.status === 'approved' ? 'revoked' : 'approved');
       await showAdmin();
@@ -164,6 +176,7 @@ async function importLocal() {
 
 let epoch = 0;
 async function showAccount(user, status, isAdmin) {
+  if (adminPanel) return;
   const id = ++epoch;
   profile = '';
   BANK = [];
@@ -203,7 +216,7 @@ function renderHome() {
       stages[item.mode][0] + ' · ' + escape(item.average) + '점' + (item.mode === 2 ? (item.pass ? ' · 합격' : ' · 불합격') : '') + '</li>').join('') +
     '</ol></section>' : '';
   app.innerHTML = resume + '<section class="card"><div class="row between"><h2>풀이 시작</h2><div class="row">' +
-    (admin ? '<button data-action="admin">접근 승인 관리</button>' : '') +
+    '<button data-action="key">개인 연결 키</button><button data-action="admin">관리자</button>' +
     '<button data-action="logout">로그아웃</button></div></div>' +
     '<div class="grid">' + stages.map(([title, desc], i) => '<button class="mode" data-mode="' + i + '" aria-pressed="' +
       (mode === i) + '">' + title + '<span>' + desc + '</span></button>').join('') + '</div>' +
@@ -280,13 +293,22 @@ app.addEventListener('click', async (event) => {
   const exam = state.current;
   if (selectedMode !== undefined) { mode = Number(selectedMode); renderHome(); return; }
   if (action === 'logout') {
+    if (!confirm('이 기기에서 나갈까요? 다시 들어오려면 개인 연결 키가 필요합니다.')) return;
     try { await queue; await accounts.logout(); }
     catch { notice('로그아웃하지 못했어요. 다시 시도해 주세요.'); }
     return;
   }
   if (action === 'admin') {
-    try { await showAdmin(); }
-    catch { notice('신청 목록을 불러오지 못했어요. 새로고침해 주세요.'); }
+    const key = prompt('이 사이트의 관리자 키를 입력하세요. 구글 계정 비밀번호가 아니에요.');
+    if (key) {
+      try { await accounts.adminLogin(key.trim()); adminPanel=true; await showAdmin(); }
+      catch (e) { notice(e.message); }
+    }
+    return;
+  }
+  if (action === 'key') {
+    try { prompt('다른 기기에서 이 키를 입력하면 같은 진도를 이어갈 수 있어요. 다른 사람에게 공유하지 마세요.', accounts.connectionKey()); }
+    catch (e) { notice(e.message); }
     return;
   }
   if (action === 'import') return importLocal();
@@ -309,7 +331,7 @@ app.addEventListener('click', async (event) => {
 setInterval(tick, 500);
 app.innerHTML = '<p>로그인 상태를 확인하는 중이에요.</p>';
 accounts.init(showAccount).catch(() => {
-  app.innerHTML = '<section class="card"><h2>로그인 연결 준비 중</h2><p>관리자가 인증 설정을 완료한 뒤 이용할 수 있어요.</p></section>';
+  app.innerHTML = '<section class="card"><h2>승인 서버 연결 준비 중</h2><p>승인 서버를 연결한 뒤 이용할 수 있어요.</p></section>';
 });
 
 </script>
