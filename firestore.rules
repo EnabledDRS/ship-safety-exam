@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function google() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function self(uid) { return google() && request.auth.uid == uid; }
+    function admin() {
+      return google() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function approved() {
+      return google() && (admin()
+        || get(/databases/$(database)/documents/access/$(request.auth.uid)).data.status == 'approved');
+    }
+    match /admins/{uid} {
+      allow get: if self(uid);
+    }
+    match /access/{uid} {
+      allow get: if self(uid) || admin();
+      allow list: if admin();
+      allow create: if self(uid)
+        && request.resource.data.keys().hasOnly(['email', 'status', 'requestedAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedAt == request.time;
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt'])
+        && request.resource.data.status in ['approved', 'revoked']
+        && request.resource.data.reviewedAt == request.time;
+    }
+    match /exam/bank {
+      allow get: if approved();
+    }
+    match /progress/{uid} {
+      allow get: if self(uid) && approved();
+      allow create, update: if self(uid) && approved()
+        && request.resource.data.keys().hasOnly(['json', 'revision', 'updatedAt'])
+        && request.resource.data.json is string && request.resource.data.json.size() <= 300000
+        && request.resource.data.revision is string && request.resource.data.revision.size() == 36
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}
