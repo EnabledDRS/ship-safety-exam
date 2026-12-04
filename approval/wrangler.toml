@@ -1,0 +1,11 @@
+name = "ship-safety-approval"
+main = "worker.mjs"
+compatibility_date = "2026-12-04"
+
+[vars]
+SITE_ORIGINS = "https://enableddrs.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ship-safety-approval"
+database_id = "REPLACE_WITH_D1_ID"
