@@ -1,78 +1,89 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import { getFirestore, doc, collection, getDocFromServer, getDocsFromServer, onSnapshot, setDoc, updateDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import { firebaseConfig } from './firebase-config.mjs';
-
-let auth, db;
-const access = uid => doc(db, 'access', uid);
-const records = uid => doc(db, 'progress', uid);
-const owner = uid => { if (auth.currentUser?.uid !== uid) throw Error('Account changed'); };
-export async function init(render) {
-  if (!firebaseConfig.apiKey || !firebaseConfig.projectId) throw Error('Firebase configuration required');
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-  let stop = () => {};
-  let sequence = 0;
-  onAuthStateChanged(auth, async user => {
-    const id = ++sequence;
-    stop();
-    if (!user) return render(null);
-    try {
-      const admin = (await getDocFromServer(doc(db, 'admins', user.uid))).exists();
-      if (id !== sequence) return;
-      let statusSeen = Symbol();
-      stop = onSnapshot(access(user.uid), { includeMetadataChanges: true }, snap => {
-        if (id !== sequence || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
-        const status = snap.data()?.status ?? '';
-        if (status === statusSeen) return;
-        statusSeen = status;
-        render(user, status, admin);
-      }, () => { if (id === sequence) render(user, 'error', false); });
-    } catch {
-      if (id === sequence) render(user, 'error', false);
-    }
-  });
+import { apiOrigin } from './approval-config.mjs';
+const storageKey = 'ship-safety:private-session:v1';
+let token = '', activeReceipt = '', adminKey = '', render, last = '', timer;
+const pattern = /^[a-f0-9]{64}$/;
+const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), n=>n.toString(16).padStart(2,'0')).join('');
+async function send(path, credential, body) {
+  const opts = {headers:{Authorization:'Bearer ' + credential},cache:'no-store'};
+  if (body !== undefined) {
+    opts.method = 'POST';
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const response = await fetch(apiOrigin + path,opts);
+  if (!response.ok) {
+    const err = Error('Request failed'); err.code = response.status === 403 ? 'permission-denied' : response.status;
+    err.conflict = response.status === 409; throw err;
+  }
+  return response.json();
 }
-export function login() {
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
-  return signInWithPopup(auth, provider);
+function keep(value) {
+  localStorage.setItem(storageKey,value);
+  token=value; activeReceipt=''; last='';
 }
-export function logout() { return signOut(auth); }
-export async function requestAccess() {
-  const user = auth.currentUser;
-  owner(user?.uid);
-  await setDoc(access(user.uid), { email: user.email, status: 'pending', requestedAt: serverTimestamp() });
+async function refresh(force=false) {
+  const key = token;
+  if (!key) { if (last !== 'none' || force) {last='none'; render(null);} return; }
+  try {
+    const row = await send('/status',key);
+    if (token !== key || (!force && last === row.status)) return;
+    last=row.status; activeReceipt=row.receipt;
+    render({uid:row.receipt},row.status,false);
+  } catch (e) {
+    if (token !== key) return;
+    if (e.code === 404) {token=''; activeReceipt=''; last=''; localStorage.removeItem(storageKey);return refresh(true);}
+    if (!last || force) render(null,'error');
+  }
 }
+export async function init(callback) {
+  if (!apiOrigin || new URL(apiOrigin).protocol !== 'https:') throw Error('Backend configuration required');
+  render=callback;
+  const stored=localStorage.getItem(storageKey);
+  token = pattern.test(stored || '') ? stored : '';
+  await refresh(true);
+  clearInterval(timer);
+  timer=setInterval(refresh,5000);
+}
+export async function requestAccess(code) {
+  if (!/^\d{6}$/.test(code)) throw Error('생년월일은 6자리 숫자로 입력해 주세요.');
+  const key = fresh();
+  let row;
+  try { row=await send('/request',key,{code}); }
+  catch(e) {
+    if (e.code===400) throw Error('유효한 생년월일을 YYYY가 아닌 YYMMDD 형식으로 입력해 주세요.');
+    if (e.code===429) throw Error('신청이 너무 많아요. 잠시 후 다시 시도해 주세요.');
+    throw e;
+  }
+  keep(key);
+  last=row.status; activeReceipt=row.receipt;
+  render({uid:row.receipt},row.status,false);
+}
+export async function connect(key) {
+  if (!pattern.test(key)) throw Error('개인 연결 키를 확인해 주세요.');
+  let row;
+  try { row=await send('/status',key); } catch { throw Error('연결 키를 확인할 수 없어요.'); }
+  if (row.status !== 'approved') throw Error('아직 승인되지 않았거나 권한이 회수된 키예요.');
+  keep(key);
+  await refresh(true);
+}
+export async function logout() { token=''; last=''; localStorage.removeItem(storageKey); await refresh(true); }
+export function connectionKey() {
+  if (last !== 'approved') throw Error('승인된 경우에만 연결 키를 확인할 수 있어요.');
+  return token;
+}
+export async function adminLogin(key) {
+  if (!pattern.test(key)) throw Error('관리자 키를 확인해 주세요.');
+  try { await send('/admin/requests',key); } catch { throw Error('관리자 키로 연결하지 못했어요.'); }
+  adminKey=key;
+}
+export function adminLogout() { adminKey=''; return refresh(true); }
 export async function requests() {
-  return (await getDocsFromServer(collection(db, 'access'))).docs.map(d => ({ ...d.data(), id: d.id }));
+  return (await send('/admin/requests',adminKey)).map(row=>({...row,id:row.receipt}));
 }
-export function decide(uid, status) {
-  return updateDoc(access(uid), { status, reviewedAt: serverTimestamp() });
-}
+export function decide(receipt,status) { return send('/admin/decision',adminKey,{receipt,status}); }
 export async function load(uid) {
-  owner(uid);
-  const [bank, progress] = await Promise.all([
-    getDocFromServer(doc(db, 'exam', 'bank')),
-    getDocFromServer(records(uid))
-  ]);
-  const subjects = JSON.parse(bank.data()?.json ?? 'null');
-  if (!Array.isArray(subjects) || subjects.length !== 5) throw Error('Bank missing or invalid');
-  const saved = progress.data();
-  return [subjects, saved ? { state: JSON.parse(saved.json), revision: saved.revision } : { state: null, revision: '' }];
+  if (uid !== activeReceipt || last !== 'approved') throw Error('Account changed');
+  const data = await send('/data',token);
+  return [data.bank,{state:data.state,revision:data.revision}];
 }
-export async function save(uid, state, expected) {
-  owner(uid);
-  return runTransaction(db, async transaction => {
-    owner(uid);
-    const ref = records(uid);
-    const stored = await transaction.get(ref);
-    if ((stored.data()?.revision ?? '') !== expected) {
-      const err = Error('Newer progress'); err.conflict = true; throw err;
-    }
-    const revision = crypto.randomUUID();
-    transaction.set(ref, { json: JSON.stringify(state), updatedAt: serverTimestamp(), revision });
-    return revision;
-  });
-}
+export async function save(uid,state,expected) { if (uid !== activeReceipt || last !== 'approved') throw Error('Account changed'); return (await send('/progress',token,{state,expected})).revision; }
