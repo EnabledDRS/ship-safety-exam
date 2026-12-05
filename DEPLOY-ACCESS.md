@@ -10,7 +10,7 @@
    npx wrangler d1 execute DB --config approval/wrangler.toml --remote --file /tmp/ship-safety-seed.sql
    rm /tmp/ship-safety-seed.sql
    ```
-4. 승인 서버를 배포하고, 32바이트 무작위 16진 관리자 키를 로컬에서 생성한 뒤 그 값을 Worker의 `ADMIN_KEY` secret으로 저장합니다. 채팅과 Git에 키를 남기지 마세요. 사용자 로그인에는 구글·비밀번호·메일이 필요하지 않습니다. 운영자는 사이트 관리자 화면에 이 키를 입력합니다.
+4. 승인 서버를 배포하고, 32바이트 무작위 16진 관리자 키를 로컬에서 생성한 뒤 그 값을 Worker의 `ADMIN_KEY` secret으로 저장합니다. 채팅과 Git에 키를 남기지 마세요. 사용자 로그인에는 구글·비밀번호·메일이 필요하지 않습니다. 운영자는 사이트 관리자 화면에 이 키를 입력합니다. 짧은 번호가 필요한 경우 별도의 `ADMIN_PIN` Secret에 8자리 숫자를 설정할 수 있습니다. PIN 인증은 전체 사이트에서 15분 구간당 연속 6회 실패 시 제한되며, 긴 복구 키는 계속 사용 가능합니다.
    ```sh
    npx wrangler deploy --config approval/wrangler.toml
    npx wrangler secret put ADMIN_KEY --config approval/wrangler.toml
