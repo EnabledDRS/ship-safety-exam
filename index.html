@@ -182,7 +182,14 @@ async function showAdmin() {
     if (input == null) return;
     const code = input.trim();
     if (!/^\d{6}$/.test(code)) return notice('생년월일을 6자리로 입력해 주세요.');
-    await accounts.approveBirthday(code);
+    if ((await accounts.requests()).some(item => item.birthday === code)) {
+      return notice('이미 존재하는 생년월일입니다.');
+    }
+    try { await accounts.approveBirthday(code); }
+    catch (error) {
+      if (error.code === 409) return notice('이미 존재하는 생년월일입니다.');
+      throw error;
+    }
     await showAdmin();
     notice('생년월일을 승인했어요.');
   }, list);
