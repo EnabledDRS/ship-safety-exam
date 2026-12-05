@@ -45,12 +45,21 @@ export default {async fetch(req, env) {
   if (!lowerHex.test(env.ADMIN_KEY || '')) return send({error:'Setup required'},503);
   const path = new URL(req.url).pathname;
   const db = env.DB;
-  const token = req.headers.get('Authorization')?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];
-  if (!token) return send({error:'Unauthorized'},401);
+  const pinPattern = /^[0-9]{8}$/;
+  const adminRoute = path.startsWith('/admin/');
+  const token = req.headers.get('Authorization')?.match(/^Bearer ([0-9a-f]{64}|[0-9]{8})$/)?.[1];
+  if (!token || (!adminRoute && !lowerHex.test(token))) return send({error:'Unauthorized'},401);
   const id = await hash(token);
   try {
-    if (path.startsWith('/admin/')) {
-      if (!same(id,await hash(env.ADMIN_KEY))) return send({error:'Unauthorized'},401);
+    if (adminRoute) {
+      if (pinPattern.test(token)) {
+        if (!pinPattern.test(env.ADMIN_PIN || '')) return send({error:'Unauthorized'},401);
+        const bucket = 'pin:' + Math.floor(Date.now()/900000);
+        const attempt = await db.prepare("INSERT INTO throttle(key,count) VALUES(?,1) ON CONFLICT(key) DO UPDATE SET count=count+1 WHERE count < 6 RETURNING count").bind(bucket).first();
+        if (!attempt) return send({error:'Too many attempts'},429);
+        if (!same(id,await hash(env.ADMIN_PIN))) return send({error:'Unauthorized'},401);
+        await db.prepare("DELETE FROM throttle WHERE key GLOB 'pin:*' AND key <= ?").bind(bucket).run();
+      } else if (!same(id,await hash(env.ADMIN_KEY))) return send({error:'Unauthorized'},401);
       if (path === '/admin/requests' && req.method === 'GET') {
         const q = await db.prepare("SELECT receipt, birthday, status, created FROM access ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created DESC LIMIT 500").all();
         return send(q.results);
