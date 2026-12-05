@@ -72,8 +72,8 @@ export function connectionKey() {
   return token;
 }
 export async function adminLogin(key) {
-  if (!pattern.test(key)) throw Error('관리자 키를 확인해 주세요.');
-  try { await send('/admin/requests',key); } catch { throw Error('관리자 키로 연결하지 못했어요.'); }
+  if (!pattern.test(key) && !/^[0-9]{8}$/.test(key)) throw Error('관리자 키를 확인해 주세요.');
+  try { await send('/admin/requests',key); } catch(e) { throw Error(e.code === 429 ? '관리자 번호 입력 횟수를 초과했어요. 잠시 후 다시 시도하거나 복구 키를 사용하세요.' : '관리자 키로 연결하지 못했어요.'); }
   adminKey=key;
 }
 export function adminLogout() { adminKey=''; return refresh(true); }
