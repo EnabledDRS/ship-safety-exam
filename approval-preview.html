@@ -7,7 +7,7 @@
 <style>
 :root{font:16px/1.65 "Noto Sans KR","Malgun Gothic",sans-serif;color:#18263b;background:#edf2f7;--ink:#142842;--blue:#135e9a;--edge:#d2ddea}
 *{box-sizing:border-box}body{margin:0}header{background:#152d48;color:#fff;border-bottom:4px solid #4bc2b4}header div,main{max-width:1040px;margin:auto;padding:21px 24px}header h1{margin:0;font-size:clamp(1.35rem,4vw,2.1rem);letter-spacing:-.055em}header p{margin:1px 0;color:#b8d9e9}.card{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:clamp(18px,4vw,32px);margin:14px 0;box-shadow:0 5px 22px #223b5210}h2,h3,p{margin:0 0 .75rem}h2{line-height:1.42;letter-spacing:-.035em}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}label{font-weight:700}button,input,select{font:inherit}button,select,input{border:1px solid var(--edge);border-radius:9px;padding:10px 14px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #39aca9;outline-offset:2px}.quiet{color:#4b6177;font-size:.91rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.mode{text-align:left;min-height:90px}.mode span{display:block;font-size:.88rem;font-weight:400;margin-top:2px}.field{display:grid;gap:6px;margin:12px 0}.choice{display:block;text-align:left;width:100%;margin:8px 0}.choice[aria-pressed=true]{background:#e7f2fd;color:#123755}.choice.correct{border-color:#148062;background:#e6f6ed;color:#07503b}.choice.wrong{border-color:#ac483f;background:#fdf0ee;color:#7f2924}.explain{border-left:4px solid #21988b;background:#eef8f7;padding:14px 17px;margin:16px 0;border-radius:0 8px 8px 0}.explain p:last-child{margin:0}.status{min-height:1.5em;margin-top:10px}progress{width:100%;accent-color:#11817a;height:.65rem}details{margin:12px 0}summary{cursor:pointer;font-weight:700}.nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.nav button{min-width:36px;padding:4px}.nav .answered{background:#daf0eb}.nav .active{border:2px solid #135e9a}.timer{font-variant-numeric:tabular-nums;font-weight:800;color:#0b625a}hr{border:0;border-top:1px solid var(--edge);margin:18px 0}.score{font-size:1.7rem;font-weight:800}a{color:#15588b}ol{padding-left:24px}.foot{margin-top:22px}@media(max-width:520px){header div,main{padding:16px}.between{align-items:flex-start}.field select{width:100%;max-width:100%}}
-</style>
+dialog{width:min(92vw,35rem);border:1px solid var(--edge);border-radius:12px;padding:24px;color:var(--ink)}dialog::backdrop{background:#12233888}dialog .field{display:grid;gap:.5rem}dialog .row{margin-top:1rem}</style>
 <header><div><p>3급 필기 연습</p><h1>선박안전관리사 모의고사</h1></div></header>
 <main><div id="app"></div><p id="notice" class="quiet status" role="status"></p><footer class="quiet foot"><a href="https://lems.seaman.or.kr/ShipSafetyManager/SSMExamStep/selectSSMExamStepView.do" target="_blank" rel="noopener">한국해양수산연수원 시험 안내</a></footer></main>
 <script type="module">
@@ -104,6 +104,44 @@ function action(text, callback, parent = app) {
 }
 
 let adminPanel = false;
+function askInput(title,{secret=false,value='',readOnly=false}={}) {
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    const form=document.createElement('form');
+    const label=document.createElement('label');
+    label.className='field';
+    label.textContent=title;
+    const input=document.createElement('input');
+    input.type=secret?'password':'text';
+    input.autocomplete='off';
+    input.value=value;
+    input.readOnly=readOnly;
+    label.append(input);
+    const row=document.createElement('div');
+    row.className='row';
+    const submit=document.createElement('button');
+    submit.className='primary';
+    submit.textContent=readOnly?'닫기':'확인';
+    row.append(submit);
+    if(!readOnly){
+      const cancel=document.createElement('button');
+      cancel.type='button';
+      cancel.textContent='취소';
+      cancel.onclick=()=>dialog.close();
+      row.append(cancel);
+    }
+    form.append(label,row);
+    dialog.append(form);
+    let response=null;
+    form.onsubmit=e=>{e.preventDefault(); response=input.value; dialog.close();};
+    dialog.addEventListener('close',()=>{dialog.remove();resolve(response);},{once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    input.focus();
+    if(readOnly)input.select();
+  });
+}
+
 function showGate(user, status) {
   const description = status === 'error' ? '연결을 확인하고 새로고침해 주세요.' :
     !user ? '생년월일 6자리를 입력해 접근을 신청하세요.' :
@@ -117,12 +155,12 @@ function showGate(user, status) {
   if (!user) {
     action('접근 신청', () => accounts.requestAccess($('#birthday').value.trim()), row);
     action('다른 기기 진도 연결', async () => {
-      const key = prompt('승인된 기기의 개인 연결 키를 입력하세요.');
+      const key = await askInput('승인된 기기의 개인 연결 키',{secret:true});
       if (key) await accounts.connect(key.trim().toLowerCase());
     }, row);
   }
   action('관리자', async () => {
-    const key = prompt('이 사이트의 관리자 키를 입력하세요. 구글 계정 비밀번호가 아니에요.');
+    const key = await askInput('관리자 PIN 또는 복구 키',{secret:true});
     if (!key) return;
     await accounts.adminLogin(key.trim());
     adminPanel = true;
@@ -157,7 +195,7 @@ async function showAdmin() {
 
 async function importLocal() {
   if (revision) return notice('이미 계정에 진도가 있어 기존 기록을 덮어쓰지 않았어요.');
-  const code = prompt('이 브라우저에서 이전에 사용한 생년월일 6자리를 입력하세요. 입력값은 서버에 보내지 않습니다.');
+  const code = await askInput('이 브라우저에서 이전에 사용한 생년월일 6자리',{secret:true});
   if (code === null) return;
   if (!/^\d{6}$/.test(code)) return notice('6자리 숫자를 입력해 주세요.');
   let legacy;
@@ -304,7 +342,7 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'admin') {
-    const key = prompt('이 사이트의 관리자 키를 입력하세요. 구글 계정 비밀번호가 아니에요.');
+    const key = await askInput('관리자 PIN 또는 복구 키',{secret:true});
     if (key) {
       try { await accounts.adminLogin(key.trim()); adminPanel=true; await showAdmin(); }
       catch (e) { notice(e.message); }
@@ -312,7 +350,7 @@ app.addEventListener('click', async (event) => {
     return;
   }
   if (action === 'key') {
-    try { prompt('다른 기기에서 이 키를 입력하면 같은 진도를 이어갈 수 있어요. 다른 사람에게 공유하지 마세요.', accounts.connectionKey()); }
+    try { await askInput('개인 연결 키를 복사하세요. 받은 기기에서만 사용하고 공유하지 마세요.',{value:accounts.connectionKey(),readOnly:true}); }
     catch (e) { notice(e.message); }
     return;
   }
