@@ -4,7 +4,7 @@ let token = '', activeReceipt = '', adminKey = '', render, last = '', timer;
 const pattern = /^[a-f0-9]{64}$/;
 const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), n=>n.toString(16).padStart(2,'0')).join('');
 async function send(path, credential, body) {
-  const opts = {headers:{Authorization:'Bearer ' + credential},cache:'no-store'};
+  const opts = {headers:credential?{Authorization:'Bearer ' + credential}:{},cache:'no-store'};
   if (body !== undefined) {
     opts.method = 'POST';
     opts.headers['Content-Type'] = 'application/json';
@@ -46,15 +46,16 @@ export async function init(callback) {
 }
 export async function requestAccess(code) {
   if (!/^\d{6}$/.test(code)) throw Error('생년월일은 6자리 숫자로 입력해 주세요.');
-  const key = fresh();
   let row;
-  try { row=await send('/request',key,{code}); }
+  try { row=await send('/birthday/login',null,{code}); }
   catch(e) {
     if (e.code===400) throw Error('유효한 생년월일을 YYYY가 아닌 YYMMDD 형식으로 입력해 주세요.');
+    if (e.code===409) throw Error('같은 생년월일의 기존 신청이 여러 건이에요. 관리자에게 문의해 주세요.');
     if (e.code===429) throw Error('신청이 너무 많아요. 잠시 후 다시 시도해 주세요.');
     throw e;
   }
-  keep(key);
+  if (!pattern.test(row.token || '')) throw Error('로그인에 실패했어요. 다시 시도해 주세요.');
+  keep(row.token);
   last=row.status; activeReceipt=row.receipt;
   render({uid:row.receipt},row.status,false);
 }
@@ -82,6 +83,7 @@ export function adminLogout() { adminKey=''; return refresh(true); }
 export async function requests() {
   return (await send('/admin/requests',adminKey)).map(row=>({...row,id:row.receipt}));
 }
+export function approveBirthday(code) { return send('/admin/birthday',adminKey,{code}); }
 export function decide(receipt,status) { return send('/admin/decision',adminKey,{receipt,status}); }
 export async function load(uid) {
   if (uid !== activeReceipt || last !== 'approved') throw Error('Account changed');
