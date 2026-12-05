@@ -109,7 +109,7 @@ function showGate(user, status) {
     status === 'pending' ? '관리자 승인 대기 중이에요. 승인되면 이 화면에서 자동으로 열려요.' :
     '접근이 회수됐어요. 관리자에게 문의해 주세요.';
   app.innerHTML = '<section class="card"><h2>모의고사 이용하기</h2><p>' + description + '</p>' +
-    (user ? '<p>신청 번호: <strong>' + escape(user.uid) + '</strong></p>' :
+    (user ? '<p>신청 번호: <strong>' + escape(user.uid) + '</strong></p>' + (status === 'pending' ? '<p class="quiet">관리자에게 평소 연락하던 방법으로 신청 번호를 알려 주세요.</p>' : '') :
     '<label class="field">생년월일 (YYMMDD)<input id="birthday" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="예: 990101"></label>') +
     '<div class="row"></div></section>';
   const row = app.querySelector('.row');
@@ -130,7 +130,7 @@ function showGate(user, status) {
 }
 async function showAdmin() {
   if (!adminPanel) return;
-  app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2></div><p>생년월일과 신청 번호를 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
+  app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2></div><p>아는 사람이 평소 연락하던 방법으로 알려 준 신청 번호와 생년월일을 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
   const list = $('#requests');
   action('새로고침', showAdmin, list);
   action('관리자 나가기', async () => { adminPanel=false; await accounts.adminLogout(); }, list);
@@ -162,7 +162,7 @@ async function importLocal() {
       (legacy.current && (!Array.isArray(legacy.current.items) || !legacy.current.items.every(item => question.has(item.id))))) {
     return notice('이 브라우저에서 가져올 수 있는 이전 진도를 찾지 못했어요.');
   }
-  if (!confirm('이 브라우저에 저장된 이전 진도를 현재 구글 계정으로 복사할까요?')) return;
+  if (!confirm('이 브라우저에 저장된 이전 진도를 현재 승인된 계정으로 가져올까요?')) return;
   const owner = profile;
   try {
     const updated = await accounts.save(owner, legacy, '');
