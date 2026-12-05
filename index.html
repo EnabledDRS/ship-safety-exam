@@ -162,10 +162,7 @@ function showGate(user, status) {
       catch (err) { notice(err.message === 'Request failed' || err instanceof TypeError ? '접속하지 못했어요. 잠시 후 다시 시도해 주세요.' : err.message); }
       finally { button.disabled = false; }
     });
-    action('기존 진도 연결', async () => {
-      const key = await askInput('승인된 기기의 개인 연결 키',{secret:true});
-      if (key) await accounts.connect(key.trim().toLowerCase());
-    }, row);
+
   }
   action('관리자', async () => {
     const key = await askInput('관리자 PIN 또는 복구 키',{secret:true});
@@ -180,6 +177,15 @@ async function showAdmin() {
   app.innerHTML = '<section class="card"><div class="row between"><h2>접근 승인 관리</h2></div><p>아는 사람이 평소 연락하던 방법으로 알려 준 신청 번호와 생년월일을 확인한 뒤 승인하세요.</p><div id="requests"></div></section>';
   const list = $('#requests');
   action('새로고침', showAdmin, list);
+  action('생년월일 사전 승인', async () => {
+    const input = await askInput('승인할 생년월일 6자리 (YYMMDD)', {secret:true});
+    if (input == null) return;
+    const code = input.trim();
+    if (!/^\d{6}$/.test(code)) return notice('생년월일을 6자리로 입력해 주세요.');
+    await accounts.approveBirthday(code);
+    await showAdmin();
+    notice('생년월일을 승인했어요.');
+  }, list);
   if (accounts.canUnlock()) action('관리자 번호 잠금 해제', async () => {
     await accounts.unlockPin();
     notice('관리자 번호 잠금을 풀었어요.');
@@ -267,7 +273,7 @@ function renderHome() {
       stages[item.mode][0] + ' · ' + escape(item.average) + '점' + (item.mode === 2 ? (item.pass ? ' · 합격' : ' · 불합격') : '') + '</li>').join('') +
     '</ol></section>' : '';
   app.innerHTML = resume + '<section class="card"><div class="row between"><h2>풀이 시작</h2><div class="row">' +
-    '<button data-action="key">개인 연결 키</button><button data-action="admin">관리자</button>' +
+    '<button data-action="admin">관리자</button>' +
     '<button data-action="logout">로그아웃</button></div></div>' +
     '<div class="grid">' + stages.map(([title, desc], i) => '<button class="mode" data-mode="' + i + '" aria-pressed="' +
       (mode === i) + '">' + title + '<span>' + desc + '</span></button>').join('') + '</div>' +
@@ -344,7 +350,7 @@ app.addEventListener('click', async (event) => {
   const exam = state.current;
   if (selectedMode !== undefined) { mode = Number(selectedMode); renderHome(); return; }
   if (action === 'logout') {
-    if (!confirm('이 기기에서 나갈까요? 다시 들어오려면 개인 연결 키가 필요합니다.')) return;
+    if (!confirm('이 기기에서 나갈까요? 다시 들어올 때 생년월일을 입력하세요.')) return;
     try { await queue; await accounts.logout(); }
     catch { notice('로그아웃하지 못했어요. 다시 시도해 주세요.'); }
     return;
