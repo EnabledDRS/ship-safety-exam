@@ -60,6 +60,11 @@ export default {async fetch(req, env) {
         if (!same(id,await hash(env.ADMIN_PIN))) return send({error:'Unauthorized'},401);
         await db.prepare("DELETE FROM throttle WHERE key GLOB 'pin:*' AND key <= ?").bind(bucket).run();
       } else if (!same(id,await hash(env.ADMIN_KEY))) return send({error:'Unauthorized'},401);
+      if (path === '/admin/unlock' && req.method === 'POST') {
+        if (!lowerHex.test(token)) return send({error:'Recovery key required'},403);
+        await db.prepare("DELETE FROM throttle WHERE key GLOB 'pin:*'").run();
+        return send({ok:true});
+      }
       if (path === '/admin/requests' && req.method === 'GET') {
         const q = await db.prepare("SELECT receipt, birthday, status, created FROM access ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created DESC LIMIT 500").all();
         return send(q.results);
