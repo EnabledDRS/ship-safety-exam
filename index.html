@@ -144,10 +144,10 @@ function askInput(title,{secret=false,value='',readOnly=false}={}) {
 function showGate(user, status) {
   const description = status === 'error' ? '연결을 확인하고 새로고침해 주세요.' :
     !user ? '생년월일 6자리를 입력해 주세요.' :
-    status === 'pending' ? '등록을 완료했어요. 승인은 관리자에게 문의해 주세요. 승인되면 이 화면에서 자동으로 열려요.' :
+    status === 'pending' ? '관리자 승인을 기다려 주세요.' :
     '접근이 회수됐어요. 관리자에게 문의해 주세요.';
   app.innerHTML = '<section class="card"><h2>모의고사 로그인</h2><p>' + description + '</p>' +
-    (user ? '<p>신청 번호: <strong>' + escape(user.uid) + '</strong></p>' + (status === 'pending' ? '<p class="quiet">관리자에게 신청 번호를 알려 주세요.</p>' : '') :
+    (user ? '' :
     '<form id="birth-login"><label class="field" for="birthday">생년월일 (YYMMDD)<input id="birthday" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="예: 990101"></label><button type="submit" class="primary" id="birth-submit">로그인</button></form>') +
     '<div class="row gate-links"></div></section>';
   const row = app.querySelector('.gate-links');
